@@ -1,0 +1,247 @@
+.purchase-section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5.5%;
+  align-items: start;
+  padding: 20px 2.2%;
+  background: #f5f0e8;
+  box-sizing: border-box;
+}
+
+/* LEFT IMAGE */
+
+.purchase-image-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  max-height: 760px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.purchase-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  max-height: 760px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* RIGHT PANEL */
+
+.purchase-panel {
+  width: 100%;
+  padding-top: 30px;
+  box-sizing: border-box;
+}
+
+/* SIZE SELECT */
+
+.purchase-field {
+  margin-bottom: 22px;
+}
+
+.purchase-field label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #242424;
+}
+
+.purchase-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.purchase-select-wrapper select {
+  appearance: none;
+  width: 100%;
+  height: 54px;
+  padding: 0 42px 0 16px;
+  border: 1px solid #d9cdbd;
+  border-radius: 2px;
+  background: #fffdf9;
+  color: #252525;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.purchase-select-wrapper svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* QUANTITY */
+
+.purchase-quantity {
+  width: 100%;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-bottom: 24px;
+  border: 1px solid #ded7cf;
+  border-radius: 30px;
+  background: #faf8f4;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+.purchase-quantity > span:last-child {
+  color: #777;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #d9cdbd;
+  background: #fff;
+}
+
+.quantity-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #222;
+}
+
+.quantity-controls span {
+  min-width: 12px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* OFFER BUTTON */
+
+.purchase-offer-button {
+  width: 100%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  margin-bottom: 28px;
+  border: none;
+  background: #b88d51;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.purchase-offer-button:hover {
+  background: #98703d;
+}
+
+/* ACCORDION */
+
+.purchase-accordion {
+  width: 100%;
+}
+
+.purchase-accordion-item {
+  border-bottom: 1px solid #dfd5c9;
+}
+
+.purchase-accordion-trigger {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: #252525;
+  font-family: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.purchase-accordion-trigger svg {
+  flex-shrink: 0;
+}
+
+.purchase-accordion-content {
+  padding: 0 25px 18px 4px;
+  color: #686158;
+  font-size: 14px;
+  line-height: 1.7;
+  animation: accordionFade 0.25s ease;
+}
+
+@keyframes accordionFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .purchase-section {
+    gap: 3%;
+    padding: 20px;
+  }
+
+  .purchase-image-wrapper,
+  .purchase-main-image {
+    min-height: 480px;
+  }
+
+  .purchase-panel {
+    padding-top: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .purchase-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 12px;
+  }
+
+  .purchase-image-wrapper,
+  .purchase-main-image {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .purchase-panel {
+    padding: 0 4px 20px;
+  }
+
+  .purchase-offer-button {
+    height: 56px;
+  }
+
+  .purchase-accordion-trigger {
+    min-height: 50px;
+  }
+}

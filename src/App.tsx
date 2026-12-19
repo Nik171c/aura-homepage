@@ -51,9 +51,14 @@ function App() {
     );
   }
 
-  // PRODUCT DETAIL PAGES
   if (pathname.startsWith("/products/")) {
-    return <ProductDetail />;
+    return (
+      <>
+        <Header variant="catalog" />
+        <ProductDetail />
+        <Footer />
+      </>
+    );
   }
 
   // HOME PAGE

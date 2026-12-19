@@ -1,0 +1,211 @@
+/* ========================================
+   RECOMMENDED FOR YOU — TALLER VERSION
+======================================== */
+
+.recommended-section {
+  width: 100%;
+  min-height: 570px;
+  padding: 32px 40px 38px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.recommended-header {
+  margin-bottom: 28px;
+}
+
+.recommended-header h2 {
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* CAROUSEL */
+
+.recommended-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+}
+
+.recommended-track {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.recommended-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* PRODUCT CARD */
+
+.recommended-card {
+  flex: 0 0 calc((100% - 32px) / 4.2);
+  min-width: 0;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* BEDROOM IMAGE */
+
+.recommended-image-link {
+  display: block;
+  width: 100%;
+  height: 265px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9px 9px 0 0;
+}
+
+.recommended-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.recommended-image-link:hover .recommended-image {
+  transform: scale(1.04);
+}
+
+/* PRODUCT INFORMATION */
+
+.recommended-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 12px;
+  min-height: 130px;
+}
+
+.recommended-product-name {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.recommended-description {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.recommended-price {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.recommended-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.recommended-stars {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.recommended-reviews {
+  font-size: 13px;
+}
+
+/* FAVORITES */
+
+.recommended-favorite {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ARROWS */
+
+.recommended-arrow {
+  position: absolute;
+  top: 120px;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.recommended-arrow-left {
+  left: -18px;
+}
+
+.recommended-arrow-right {
+  right: -18px;
+}
+
+/* BOTTOM PAGINATION */
+
+.recommended-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.recommended-pagination-line {
+  width: 85px;
+  height: 5px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .recommended-section {
+    padding: 26px 24px;
+  }
+
+  .recommended-card {
+    flex: 0 0 42%;
+  }
+
+  .recommended-image-link {
+    height: 230px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .recommended-section {
+    min-height: auto;
+    padding: 24px 16px 30px;
+  }
+
+  .recommended-header h2 {
+    font-size: 23px;
+  }
+
+  .recommended-card {
+    flex: 0 0 78%;
+  }
+
+  .recommended-image-link {
+    height: 240px;
+  }
+
+  .recommended-pagination-line {
+    width: 38px;
+  }
+}

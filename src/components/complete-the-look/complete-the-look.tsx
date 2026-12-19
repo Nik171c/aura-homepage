@@ -72,8 +72,15 @@ type CartItem = {
   quantity: number;
 };
 
+type ExtraProduct = {
+  id: string;
+  name: string;
+  price: number;
+};
+
 type CompleteTheLookProps = {
   productImage?: string;
+  onAddExtra: (product: ExtraProduct) => void;
 };
 
 /* =========================================
@@ -82,7 +89,11 @@ type CompleteTheLookProps = {
 
 export default function CompleteTheLook({
   productImage = mainProduct.image,
+  onAddExtra,
 }: CompleteTheLookProps) {
+  const addExtraToOrder = (product: ExtraProduct) => {
+    onAddExtra(product);
+  };
   const [cart, setCart] = useState<CartItem[]>([]);
 
   const [materialOpen, setMaterialOpen] = useState(false);
@@ -211,13 +222,13 @@ export default function CompleteTheLook({
               <ProductHotspotButton
                 name="Pillowcases"
                 price="NOK 590"
-                onClick={() => {
-                  addToCart({
+                onClick={() =>
+                  addExtraToOrder({
                     id: "pillowcases",
                     name: "Pillowcases",
                     price: 590,
-                  });
-                }}
+                  })
+                }
               />
             </div>
 
@@ -226,13 +237,13 @@ export default function CompleteTheLook({
               <ProductHotspotButton
                 name="Bed Runner"
                 price="NOK 890"
-                onClick={() => {
-                  addToCart({
+                onClick={() =>
+                  addExtraToOrder({
                     id: "bed-runner",
                     name: "Bed Runner",
                     price: 890,
-                  });
-                }}
+                  })
+                }
               />
             </div>
 
@@ -241,13 +252,13 @@ export default function CompleteTheLook({
               <ProductHotspotButton
                 name="Duvet Cover"
                 price="NOK 1,290"
-                onClick={() => {
-                  addToCart({
+                onClick={() =>
+                  addExtraToOrder({
                     id: "duvet",
                     name: "Duvet Cover",
                     price: 1290,
-                  });
-                }}
+                  })
+                }
               />
             </div>
 
@@ -302,7 +313,7 @@ export default function CompleteTheLook({
                   <button
                     type="button"
                     className="ctl-add-button"
-                    onClick={() => addToCart(product)}
+                    onClick={() => addExtraToOrder(product)}
                     aria-label={`Add ${product.name} to cart`}
                   >
                     <Plus size={19} />
@@ -319,7 +330,7 @@ export default function CompleteTheLook({
                   <button
                     type="button"
                     className="ctl-card-add"
-                    onClick={() => addToCart(product)}
+                    onClick={() => addExtraToOrder(product)}
                   >
                     <ShoppingBag size={14} />
                     <span>Add to Cart</span>

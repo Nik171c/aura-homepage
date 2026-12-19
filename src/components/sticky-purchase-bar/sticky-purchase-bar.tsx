@@ -37,6 +37,13 @@ type ComponentData = {
   packSize: string;
 };
 
+type StickyPurchaseBarProps = {
+  productName: string;
+  productPrice: number;
+  extraItems: { id: string; name: string; price: number; quantity: number }[];
+  onChangeExtraQuantity: (id: string, delta: number) => void;
+};
+
 const components: ProductComponent[] = [
   {
     id: "set",
@@ -135,11 +142,18 @@ const formatPrice = (price: number) =>
     maximumFractionDigits: 0,
   }).format(price)} kr`;
 
-export default function StickyPurchaseBar() {
-  const [activeComponent, setActiveComponent] =
-    useState<ComponentId>("pillowcases");
+export default function StickyPurchaseBar({
+  productName,
+  productPrice,
+  extraItems,
+  onChangeExtraQuantity,
+}: StickyPurchaseBarProps) {
+  const [activeComponent, setActiveComponent] = useState<ComponentId>("set");
+
   const [openComponent, setOpenComponent] = useState<ComponentId | null>(null);
+
   const [quantity, setQuantity] = useState(24);
+
   const [visible, setVisible] = useState(true);
 
   // Each product component keeps its own selected size.
@@ -154,13 +168,17 @@ export default function StickyPurchaseBar() {
 
   const selected = components.find((item) => item.id === activeComponent)!;
 
+  const unitPrice = activeComponent === "set" ? productPrice : selected.price;
+
   const selectedComponent = openComponent
     ? componentData.find((item) => item.id === openComponent)
     : undefined;
 
   const totalPrice = useMemo(
-    () => selected.price * quantity,
-    [selected.price, quantity],
+    () =>
+      unitPrice * quantity +
+      extraItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [unitPrice, quantity, extraItems],
   );
 
   const handleComponentClick = (id: ComponentId) => {
@@ -209,7 +227,9 @@ export default function StickyPurchaseBar() {
       component: activeComponent,
       size: selectedSizes[activeComponent],
       quantity,
-      unitPrice: selected.price,
+      unitPrice,
+      productName,
+      extraItems,
       totalPrice,
     });
   };
@@ -219,7 +239,9 @@ export default function StickyPurchaseBar() {
       component: activeComponent,
       size: selectedSizes[activeComponent],
       quantity,
-      unitPrice: selected.price,
+      unitPrice,
+      productName,
+      extraItems,
       totalPrice,
     });
   };
@@ -229,6 +251,7 @@ export default function StickyPurchaseBar() {
   return (
     <div className="aura-sticky-wrapper">
       {/* COMPONENT DETAILS POPOVER */}
+
       {selectedComponent && (
         <div
           className="aura-details-popover"
@@ -245,7 +268,8 @@ export default function StickyPurchaseBar() {
           </button>
 
           <h3>{selectedComponent.title}</h3>
-          <p className="aura-popover-subtitle">Botanical Blue</p>
+
+          <p className="aura-popover-subtitle">{productName}</p>
 
           <div className="aura-popover-divider" />
 
@@ -280,6 +304,7 @@ export default function StickyPurchaseBar() {
 
                   <span>
                     <strong>{size.label}</strong>
+
                     {size.description && <small>{size.description}</small>}
                   </span>
                 </button>
@@ -295,12 +320,14 @@ export default function StickyPurchaseBar() {
             {selectedComponent.specifications.map(([label, value]) => (
               <div className="aura-spec-row" key={label}>
                 <span>{label}</span>
+
                 <strong>{value}</strong>
               </div>
             ))}
 
             <div className="aura-spec-row" key="pack-size">
               <span>Pack size</span>
+
               <strong>{selectedComponent.packSize}</strong>
             </div>
           </div>
@@ -317,16 +344,68 @@ export default function StickyPurchaseBar() {
         </div>
       )}
 
+      {extraItems.length > 0 && (
+        <div
+          className="aura-extra-order"
+          style={{
+            background: "#fff",
+            color: "#172b38",
+            padding: "8px 16px",
+            maxHeight: "160px",
+            overflowY: "auto",
+          }}
+        >
+          {extraItems.map((item) => (
+            <div
+              key={item.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                flexWrap: "wrap",
+              }}
+            >
+              <span style={{ flex: 1 }}>{item.name}</span>
+
+              <button
+                type="button"
+                aria-label={`Remove one ${item.name}`}
+                onClick={() => onChangeExtraQuantity(item.id, -1)}
+              >
+                <Minus size={14} />
+              </button>
+
+              <span>{item.quantity}</span>
+
+              <button
+                type="button"
+                aria-label={`Add one ${item.name}`}
+                onClick={() => onChangeExtraQuantity(item.id, 1)}
+              >
+                <Plus size={14} />
+              </button>
+
+              <strong>{formatPrice(item.price * item.quantity)}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* STICKY PURCHASE BAR */}
+
       <section className="aura-sticky-bar">
         {/* PRODUCT NAME AND PRICE */}
+
         <div className="aura-product-info">
           <div className="aura-brand">A U R A</div>
-          <h2>Bedding Set Botanical Blue</h2>
+
+          <h2>{productName}</h2>
+
           <div className="aura-total-price">{formatPrice(totalPrice)}</div>
         </div>
 
         {/* ORDER COMPONENTS */}
+
         <div className="aura-components-section">
           <div className="aura-section-heading">
             Order components
@@ -350,6 +429,7 @@ export default function StickyPurchaseBar() {
                   ) : (
                     <span className="aura-empty-circle" />
                   )}
+
                   {item.icon}
                 </span>
 
@@ -360,6 +440,7 @@ export default function StickyPurchaseBar() {
         </div>
 
         {/* QUANTITY */}
+
         <div className="aura-quantity-section">
           <div className="aura-section-heading">Quantity, pcs.</div>
 
