@@ -1,88 +1,186 @@
+/* =========================================
+   AURA — RECENTLY VIEWED
+========================================= */
+
 .recently-viewed-section {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
   padding: 28px 26px 22px;
-  background: #f5f0e7;
+
+  background: #f3eee6;
+
   overflow: hidden;
+
   box-sizing: border-box;
 }
+
+/* =========================================
+   HEADER
+========================================= */
 
 .recently-viewed-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  width: 100%;
+
   margin-bottom: 20px;
 }
 
 .recently-viewed-header h2 {
   margin: 0;
+
   font-family: Georgia, serif;
   font-size: 25px;
   font-weight: 400;
   font-style: italic;
+
   color: #171512;
 }
 
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
 .recently-viewed-arrows {
   display: flex;
+  align-items: center;
+
   gap: 9px;
+
+  flex-shrink: 0;
 }
 
 .recently-viewed-arrows button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #d8cbbb;
-  background: transparent;
-  color: #30271e;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: background 0.25s;
-}
 
-.recently-viewed-arrows button:last-child {
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+  margin: 0;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  border: 1px solid #a87942;
+
   background: #a87942;
-  color: white;
-  border-color: #a87942;
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.recently-viewed-arrows button:hover {
-  background: #8e6030;
-  color: white;
+.recently-viewed-arrows button svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
 }
+
+.recently-viewed-arrows button:hover:not(:disabled) {
+  background: #8e6030;
+  border-color: #8e6030;
+  color: #ffffff;
+}
+
+.recently-viewed-arrows button:disabled {
+  background: transparent;
+
+  border: 1px solid #d8cbbb;
+
+  color: #8c8173;
+
+  cursor: default;
+  opacity: 1;
+}
+
+.recently-viewed-arrows button:focus-visible {
+  outline: 2px solid #a87942;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   CAROUSEL TRACK
+========================================= */
 
 .recently-viewed-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 32px) / 5);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+
   gap: 8px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
   overflow-x: auto;
+  overflow-y: hidden;
+
   scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
   scrollbar-width: none;
+
+  -webkit-overflow-scrolling: touch;
 }
 
 .recently-viewed-track::-webkit-scrollbar {
   display: none;
 }
 
+/* =========================================
+   PRODUCT CARD — 4 PRODUCTS
+========================================= */
+
 .recently-viewed-card {
+  flex: 0 0 60%;
+
   min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  scroll-snap-align: start;
 }
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
 
 .recently-viewed-image-link {
   display: block;
+
   width: 100%;
   aspect-ratio: 1.75 / 1;
+
   overflow: hidden;
+
   border-radius: 7px;
 }
 
 .recently-viewed-card img {
+  display: block;
+
   width: 100%;
   height: 100%;
-  display: block;
+
   object-fit: cover;
+  object-position: center;
+
   transition: transform 0.5s ease;
 }
 
@@ -90,26 +188,49 @@
   transform: scale(1.035);
 }
 
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
 .recently-viewed-info {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
   padding: 10px 7px 4px;
+
+  font-family: Arial, sans-serif;
 }
 
 .recently-viewed-name {
   color: #201b17;
+
   text-decoration: none;
+
   font-size: 16px;
   font-weight: 600;
+
+  line-height: 1.3;
 }
 
 .recently-viewed-info p {
   margin: 5px 0 7px;
+
   font-size: 13px;
+  font-weight: 400;
+
   color: #625b53;
 }
+
+/* =========================================
+   PRICE
+========================================= */
 
 .recently-viewed-price {
   font-size: 15px;
   font-weight: 600;
+
   color: #171512;
 }
 
@@ -117,25 +238,120 @@
   font-weight: 400;
 }
 
+/* =========================================
+   RATING + REVIEWS + FAVORITE
+========================================= */
+
+.recently-viewed-info .recently-viewed-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.recently-viewed-info .recently-viewed-rating {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 5px;
+  margin: 0;
+
+  white-space: nowrap;
+}
+
+.recently-viewed-info .rating-stars {
+  color: #201b17;
+
+  font-size: 14px;
+  line-height: 1;
+
+  letter-spacing: 1px;
+}
+
+.recently-viewed-info .rating-reviews {
+  color: #201b17;
+
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* =========================================
+   FAVORITE BUTTON
+========================================= */
+
+.recently-viewed-info .recently-viewed-favorite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+
+  margin: 0 0 0 auto;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #201b17;
+
+  cursor: pointer;
+}
+
+.recently-viewed-info .recently-viewed-favorite svg {
+  width: 19px;
+  height: 19px;
+}
+
+.recently-viewed-favorite:focus-visible {
+  outline: 2px solid #8a6b4e;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
 .recently-viewed-divider {
   height: 1px;
+
   background: #dfd5c8;
+
   margin-top: 22px;
 }
 
-@media (max-width: 900px) {
-  .recently-viewed-track {
-    grid-auto-columns: calc((100% - 16px) / 3);
+/* =========================================
+   TABLET — 3 PRODUCTS
+========================================= */
+
+@media (max-width: 1024px) {
+  .recently-viewed-card {
+    flex: 0 0 calc((100% - 16px) / 3);
   }
 }
 
-@media (max-width: 600px) {
+/* =========================================
+   MOBILE — 2 PRODUCTS
+========================================= */
+
+@media (max-width: 768px) {
   .recently-viewed-section {
     padding: 22px 15px;
   }
 
-  .recently-viewed-track {
-    grid-auto-columns: 78%;
+  .recently-viewed-card {
+    flex: 0 0 calc((100% - 8px) / 2);
+  }
+
+  .recently-viewed-header {
+    margin-bottom: 18px;
   }
 
   .recently-viewed-header h2 {
@@ -146,21 +362,114 @@
     font-size: 14px;
   }
 
-  .recently-viewed-rating {
-    display: flex;
-    align-items: center;
+  .recently-viewed-arrows {
     gap: 7px;
-    margin: 5px 0;
   }
 
-  .rating-stars {
-    color: #171717;
-    font-size: 15px;
-    letter-spacing: 1px;
+  .recently-viewed-arrows button {
+    width: 32px;
+    height: 32px;
   }
 
-  .rating-reviews {
-    color: #555;
-    font-size: 12px;
+  .recently-viewed-arrows button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .recently-viewed-card {
+    flex: 0 0 78%;
+  }
+  /* =========================================
+   RECENTLY VIEWED — SAME PRODUCT SIZE
+========================================= */
+
+  .recently-viewed-section {
+    width: 100%;
+    min-width: 0;
+
+    padding-inline: 0;
+
+    box-sizing: border-box;
+  }
+
+  .recently-viewed-track {
+    display: flex;
+    flex-wrap: nowrap;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 16px;
+
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+  }
+
+  .recently-viewed-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recently-viewed-track > .recently-viewed-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+
+    width: calc((100% - 16px) / 2);
+
+    min-width: 0;
+    max-width: none;
+
+    margin: 0;
+
+    scroll-snap-align: start;
+
+    box-sizing: border-box;
+  }
+
+  /* IMAGE */
+
+  .recently-viewed-card .recently-viewed-image-link {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+  }
+
+  .recently-viewed-card .recently-viewed-image-link img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .recently-viewed-track > .recently-viewed-card {
+      flex: 0 0 100%;
+      width: 100%;
+    }
   }
 }

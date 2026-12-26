@@ -713,6 +713,310 @@
   text-align: center;
 }
 
+/* =========================================
+   AURA LENS — BOTTOM ACTIONS
+========================================= */
+
+.aura-lens-panel {
+  position: relative;
+}
+
+/* COMMON BUTTON CONTAINER */
+
+.aura-lens-bottom-actions {
+  position: absolute;
+
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  z-index: 20;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LEFT — TRY IN YOUR ROOM
+========================================= */
+
+.aura-lens-panel .aura-lens-bottom-actions .aura-lens-tryon-button {
+  position: relative;
+
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: max-content;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 10px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 100px;
+
+  background: #996b43;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition: background 0.25s ease;
+}
+
+.aura-lens-panel .aura-lens-bottom-actions .aura-lens-tryon-button:hover {
+  background: #805633;
+}
+
+/* BETA */
+
+.aura-lens-tryon-button .ctl-beta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 8px;
+
+  border-radius: 100px;
+
+  background: #ce6281;
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   RIGHT — EXAMINE THE FABRIC CLOSELY
+========================================= */
+
+.aura-lens-fabric-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: max-content;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 10px 16px;
+
+  border: 1px solid #b99b6b;
+  border-radius: 100px;
+
+  background: rgba(249, 245, 235, 0.97);
+  color: #73532f;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  backdrop-filter: blur(8px);
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.aura-lens-fabric-button:hover {
+  background: #ffffff;
+
+  border-color: #a47c43;
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.aura-lens-fabric-button > svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FABRIC SWITCH — OFF
+========================================= */
+
+.aura-fabric-switch {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 20px;
+
+  padding: 3px;
+
+  box-sizing: border-box;
+
+  border-radius: 100px;
+
+  background: #d4c9b5;
+
+  transition: background 0.25s ease;
+}
+
+.aura-fabric-switch-thumb {
+  display: block;
+
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+
+  transform: translateX(0);
+
+  transition: transform 0.25s ease;
+}
+
+/* =========================================
+   FABRIC SWITCH — ON
+========================================= */
+
+.aura-lens-fabric-button.is-active {
+  border-color: #a67d43;
+
+  background: #fffaf0;
+}
+
+.aura-lens-fabric-button.is-active .aura-fabric-switch {
+  background: #a67d43;
+}
+
+.aura-lens-fabric-button.is-active .aura-fabric-switch-thumb {
+  transform: translateX(14px);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.aura-lens-bottom-actions button:focus-visible {
+  outline: 2px solid #b99b6b;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .aura-lens-bottom-actions {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+
+    gap: 10px;
+  }
+
+  .aura-lens-panel .aura-lens-bottom-actions .aura-lens-tryon-button,
+  .aura-lens-fabric-button {
+    min-height: 40px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+    gap: 7px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .aura-lens-bottom-actions {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+  }
+
+  .aura-lens-panel .aura-lens-bottom-actions .aura-lens-tryon-button,
+  .aura-lens-fabric-button {
+    min-height: 36px;
+
+    padding: 7px 10px;
+
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .aura-lens-bottom-actions button > svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .aura-lens-fabric-button {
+    margin-left: auto;
+  }
+
+  .aura-lens-tryon-button .ctl-beta {
+    padding: 3px 5px;
+
+    font-size: 7px;
+  }
+
+  .aura-fabric-switch {
+    width: 28px;
+    height: 16px;
+
+    padding: 2px;
+  }
+
+  .aura-fabric-switch-thumb {
+    width: 12px;
+    height: 12px;
+  }
+
+  .aura-lens-fabric-button.is-active .aura-fabric-switch-thumb {
+    transform: translateX(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-lens-bottom-actions *,
+  .aura-lens-bottom-actions button {
+    transition: none;
+  }
+}
+
 /* ========================================
    RESPONSIVE
 ======================================== */
@@ -888,5 +1192,240 @@
     margin: 0;
     padding: 0;
     pointer-events: none;
+  }
+  /* =========================================
+   AURA — PRODUCT BREADCRUMBS
+========================================= */
+
+  .product-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 20px 3.9% 22px;
+
+    box-sizing: border-box;
+
+    background: #f5efe6;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #665b50;
+  }
+
+  /* LINKS */
+
+  .product-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+
+    color: inherit;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: color 0.25s ease;
+  }
+
+  .product-breadcrumb a:hover {
+    color: #966b37;
+  }
+
+  /* SEPARATOR */
+
+  .product-breadcrumb-separator {
+    color: #a18a72;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    user-select: none;
+  }
+
+  /* CURRENT PRODUCT */
+
+  .product-breadcrumb-current {
+    color: #201b17;
+    font-weight: 400;
+  }
+
+  /* KEYBOARD NAVIGATION */
+
+  .product-breadcrumb a:focus-visible {
+    outline: 1px solid #966b37;
+    outline-offset: 4px;
+  }
+
+  /* =========================================
+   TABLET
+========================================= */
+
+  @media (max-width: 1024px) {
+    .product-breadcrumb {
+      padding: 18px 3.9%;
+      gap: 9px;
+      font-size: 10px;
+    }
+  }
+
+  /* =========================================
+   MOBILE
+========================================= */
+
+  @media (max-width: 600px) {
+    .product-breadcrumb {
+      padding: 15px 16px;
+
+      gap: 7px;
+
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .product-breadcrumb-separator {
+      font-size: 9px;
+    }
+  }
+  /* =========================================
+   AURA — PRODUCT BREADCRUMBS
+========================================= */
+
+  .aura-product-breadcrumbs {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    min-height: 54px;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 18px 3.9%;
+
+    box-sizing: border-box;
+
+    background-color: #f5efe6;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #665b50;
+
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* LINKS */
+
+  .aura-product-breadcrumbs a {
+    display: inline-block;
+
+    color: #665b50;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: color 0.25s ease;
+  }
+
+  .aura-product-breadcrumbs a:hover {
+    color: #966b37;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* SEPARATORS */
+
+  .aura-product-breadcrumbs > span[aria-hidden] {
+    color: #a18a72;
+  }
+
+  /* CURRENT PRODUCT */
+
+  .aura-product-breadcrumbs .aura-breadcrumb-current {
+    color: #201b17;
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 768px) {
+    .aura-product-breadcrumbs {
+      min-height: 44px;
+
+      padding: 14px 16px;
+
+      gap: 7px;
+
+      font-size: 10px;
+    }
+  }
+  /* =========================================
+   AURA — STICKY PURCHASE BAR VISIBILITY
+========================================= */
+
+  .apb {
+    position: fixed !important;
+
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    min-height: 110px;
+
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 14px 32px;
+
+    background: #fcf8f1;
+
+    border-top: 1px solid #ded4c7;
+    border-radius: 18px 18px 0 0;
+
+    box-shadow: 0 -8px 35px rgba(40, 30, 20, 0.12);
+
+    box-sizing: border-box;
+
+    z-index: 9999 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    pointer-events: auto;
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 1100px) {
+    .apb {
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 12px;
+
+      padding: 12px 16px;
+    }
   }
 }

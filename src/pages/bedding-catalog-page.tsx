@@ -1,4 +1,9 @@
 import { useMemo, useState } from "react";
+import ProductCardInfo from "../components/products/product-card-info";
+import RecentlyViewed from "../components/products/recently-viewed";
+import MobileBreadcrumbs from "../mobile/components/mobile-breadcrumbs";
+
+import { beddingProducts } from "../data/bedding-products";
 import {
   SlidersHorizontal,
   ChevronDown,
@@ -24,6 +29,8 @@ type Product = {
   image: string;
   color: string;
   label?: string;
+  rating?: number;
+  reviews?: number;
 };
 
 const materials: {
@@ -103,6 +110,8 @@ const products: Product[] = [
     price: 2690,
     image: "/images/products/set-4.jpg",
     color: "#e9dfd2",
+    rating: 0,
+    reviews: 0,
   },
   {
     id: 7,
@@ -111,6 +120,8 @@ const products: Product[] = [
     price: 2690,
     image: "/images/products/bedding-set.jpg",
     color: "#a4b1b6",
+    rating: 0,
+    reviews: 0,
   },
   // {
   //   id: 8,
@@ -155,6 +166,42 @@ const products: Product[] = [
   // },
 ];
 
+type CatalogProduct = Product & {
+  description: string;
+  displayPrice: string;
+  rating?: number;
+  reviews?: number;
+  href: string;
+};
+
+const catalogProducts: CatalogProduct[] = products.map((product) => {
+  const shared =
+    product.id <= 5
+      ? beddingProducts.find((item) => item.image === product.image)
+      : undefined;
+
+  const numericPrice = shared
+    ? Number(shared.price.replace(/[^0-9]/g, ""))
+    : product.price;
+
+  return {
+    ...product,
+
+    name: shared?.name ?? product.name,
+
+    description: shared?.description ?? `Duvet cover set, ${product.material}`,
+
+    price: numericPrice,
+
+    displayPrice: shared?.price ?? `${product.price.toLocaleString("de-DE")},-`,
+
+    rating: shared?.rating ?? product.rating ?? 0,
+    reviews: shared?.reviews ?? product.reviews ?? 0,
+
+    href: `/products/${shared?.id ?? product.id}`,
+  };
+});
+
 const campaignImage = "/images/card/aura-bedding-as-art.jpg";
 
 const materialContent: Record<Material, { title: string; text: string }> = {
@@ -180,12 +227,14 @@ function ProductCard({
   product,
   className = "",
 }: {
-  product: Product;
+  product: CatalogProduct;
   className?: string;
 }) {
   return (
     <article className={`product-card ${className}`}>
-      <a href={`/products/${product.id}`} className="product-image-link">
+      {/* PRODUCT IMAGE */}
+
+      <a href={product.href} className="product-image-link">
         <img
           src={product.image}
           alt={product.name}
@@ -198,19 +247,18 @@ function ProductCard({
         )}
       </a>
 
-      <div className="product-information">
-        <span
-          className="product-color"
-          style={{ backgroundColor: product.color }}
+      {/* PRODUCT INFORMATION */}
+
+      <div className="product-information product-information--detailed">
+        <ProductCardInfo
+          name={product.name}
+          description={product.description}
+          price={product.displayPrice}
+          rating={product.rating}
+          reviews={product.reviews}
+          href={product.href}
+          showFavorite
         />
-
-        <a href={`/products/${product.id}`} className="product-name">
-          {product.name}
-        </a>
-
-        <p className="product-price">
-          From <strong>NOK {product.price.toLocaleString("en-US")}</strong>
-        </p>
       </div>
     </article>
   );
@@ -228,8 +276,10 @@ export default function BeddingCatalogPage() {
   const filteredProducts = useMemo(() => {
     const result =
       selectedMaterial === "All"
-        ? [...products]
-        : products.filter((product) => product.material === selectedMaterial);
+        ? [...catalogProducts]
+        : catalogProducts.filter(
+            (product) => product.material === selectedMaterial,
+          );
 
     if (sortBy === "price-low") {
       result.sort((a, b) => a.price - b.price);
@@ -287,6 +337,8 @@ export default function BeddingCatalogPage() {
       {/* Shared homepage header: do not create a second header */}
 
       <main className="bedding-catalog">
+        {/* MOBILE NAVIGATION */}
+        <MobileBreadcrumbs page="catalog" />
         {/* BREADCRUMB */}
         <div className="catalog-breadcrumb">
           <a href="/">Home</a>
@@ -497,38 +549,7 @@ export default function BeddingCatalogPage() {
         )}
 
         {/* RECENTLY VIEWED */}
-        <section className="recently-viewed">
-          <div className="section-heading">
-            <h2>Recently Viewed</h2>
-
-            <div className="recent-navigation">
-              <button aria-label="Previous products">
-                <ChevronLeft size={17} />
-              </button>
-              <button aria-label="Next products">
-                <ChevronRight size={17} />
-              </button>
-            </div>
-          </div>
-
-          <div className="recent-products">
-            {[
-              "/images/card/recent-bedding-01.jpg",
-              "/images/card/recent-bedding-02.jpg",
-              "/images/card/recent-bedding-03.jpg",
-              "/images/card/recent-bedding-04.jpg",
-              "/images/card/recent-bedding-05.jpg",
-            ].map((image, index) => (
-              <div className="recent-product" key={image}>
-                <img
-                  src={image}
-                  alt={`Recently viewed bedding ${index + 1}`}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </section>
+        <RecentlyViewed />
 
         {/* FAQ */}
         <section className="catalog-faq">

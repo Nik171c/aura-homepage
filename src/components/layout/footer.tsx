@@ -30,7 +30,7 @@ const footerColumns = [
 
 export default function Footer() {
   return (
-    <footer className="aura-footer">
+    <footer className="aura-footer" data-aura-footer="true">
       <div className="aura-footer-main">
         {/* BRAND */}
         <div className="aura-footer-brand">

@@ -1,0 +1,533 @@
+/* =========================================
+   MOBILE BEDDING SHOWCASE
+========================================= */
+
+.mobile-bedding {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-bedding {
+    --mobile-card-width: 70%;
+    --mobile-card-edge: 15%;
+    --mobile-card-gap: 9px;
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    padding: 36px 0 32px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    background: #f3eee6;
+
+    color: #211e19;
+
+    scroll-margin-top: 96px;
+  }
+
+  /* =========================================
+     PREMIUM BEDDING SOLUTIONS
+     ЗАГОЛОВОК СОХРАНЯЕМ
+  ========================================= */
+
+  .mobile-bedding-header {
+    width: 100%;
+
+    padding: 0 5%;
+
+    margin-bottom: 26px;
+
+    box-sizing: border-box;
+  }
+
+  .mobile-bedding-header h2 {
+    margin: 0;
+
+    padding: 0;
+
+    max-width: 560px;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    font-size: clamp(25px, 7vw, 36px);
+
+    font-weight: 400;
+
+    line-height: 1.08;
+
+    letter-spacing: -0.6px;
+
+    text-align: left;
+
+    color: #211e19;
+  }
+
+  /* =========================================
+     CAROUSEL
+  ========================================= */
+
+  .mobile-bedding-carousel {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+  }
+
+  /* =========================================
+     PRODUCT IMAGES
+  ========================================= */
+
+  .mobile-bedding-images {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    touch-action: pan-y;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+  }
+
+  /* CENTRAL IMAGE */
+
+  .mobile-bedding-main-image {
+    position: relative;
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: var(--mobile-card-width);
+
+    aspect-ratio: 0.97 / 1;
+
+    overflow: hidden;
+
+    background: #e5ded4;
+
+    text-decoration: none;
+
+    animation: mobileBeddingFade 0.35s ease;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-bedding-main-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center center;
+
+    pointer-events: none;
+  }
+
+  /* =========================================
+     SIDE IMAGES
+  ========================================= */
+
+  .mobile-bedding-side {
+    position: absolute;
+
+    top: 0;
+
+    width: var(--mobile-card-width);
+    height: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border: none;
+
+    background: #e5ded4;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-bedding-side img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    pointer-events: none;
+  }
+
+  .mobile-bedding-side-left {
+    right: calc(100% - var(--mobile-card-edge) + var(--mobile-card-gap));
+  }
+
+  .mobile-bedding-side-right {
+    left: calc(100% - var(--mobile-card-edge) + var(--mobile-card-gap));
+  }
+
+  /* =========================================
+     CAROUSEL ARROWS
+  ========================================= */
+
+  .mobile-bedding-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 1px solid rgba(75, 57, 35, 0.08);
+
+    border-radius: 50%;
+
+    background: #f7f2ea;
+
+    color: #211e19;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    cursor: pointer;
+
+    z-index: 3;
+
+    transition:
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-bedding-arrow-left {
+    left: var(--mobile-card-edge);
+
+    transform: translate(-50%, -50%);
+  }
+
+  .mobile-bedding-arrow-right {
+    right: var(--mobile-card-edge);
+
+    transform: translate(50%, -50%);
+  }
+
+  .mobile-bedding-arrow:active {
+    background: #e6dac7;
+
+    box-shadow: none;
+  }
+
+  /* =========================================
+     PRODUCT INFORMATION
+  ========================================= */
+
+  .mobile-bedding-info {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    width: var(--mobile-card-width);
+
+    margin: 12px auto 0;
+
+    padding: 0;
+
+    font-family: "Helvetica Neue", Arial, sans-serif;
+
+    color: #171512;
+
+    animation: mobileBeddingFade 0.35s ease;
+  }
+
+  /* PRODUCT NAME */
+
+  .mobile-bedding-name {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 7px;
+
+    padding: 0;
+
+    font-family: "Helvetica Neue", Arial, sans-serif;
+
+    font-size: clamp(18px, 5vw, 23px);
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.4px;
+
+    text-decoration: none;
+
+    color: #171512;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* DESCRIPTION AND MATERIAL */
+
+  .mobile-bedding-description,
+  .mobile-bedding-material {
+    margin: 0;
+
+    padding: 0;
+
+    font-family: "Helvetica Neue", Arial, sans-serif;
+
+    font-size: clamp(14px, 4vw, 17px);
+
+    font-weight: 400;
+
+    line-height: 1.45;
+
+    letter-spacing: 0;
+
+    color: #27231e;
+  }
+
+  /* PRICE */
+
+  .mobile-bedding-price {
+    margin: 8px 0 0;
+
+    padding: 0;
+
+    font-family: "Helvetica Neue", Arial, sans-serif;
+
+    font-size: clamp(18px, 4.8vw, 22px);
+
+    font-weight: 600;
+
+    line-height: 1.25;
+
+    color: #171512;
+  }
+
+  /* =========================================
+     RATING AND FAVORITES
+  ========================================= */
+
+  .mobile-bedding-bottom {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    margin-top: 2px;
+  }
+
+  .mobile-bedding-rating {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+  }
+
+  .mobile-bedding-stars {
+    display: flex;
+
+    align-items: center;
+
+    gap: 3px;
+
+    color: #171512;
+  }
+
+  .mobile-bedding-stars svg {
+    flex-shrink: 0;
+  }
+
+  .mobile-bedding-reviews {
+    font-family: Arial, sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    color: #171512;
+  }
+
+  /* HEART */
+
+  .mobile-bedding-favorite {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #171512;
+
+    cursor: pointer;
+
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-bedding-favorite.is-active {
+    color: #a37b48;
+  }
+
+  .mobile-bedding-favorite:active {
+    transform: scale(0.9);
+  }
+
+  /* =========================================
+     PROGRESS BAR
+  ========================================= */
+
+  .mobile-bedding-progress {
+    position: relative;
+
+    width: 76%;
+
+    height: 2px;
+
+    margin: 14px auto 0;
+
+    background: #dbd2c5;
+  }
+
+  .mobile-bedding-progress-active {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    height: 100%;
+
+    background: #a68a6a;
+
+    transition: transform 0.4s ease;
+  }
+
+  /* =========================================
+     ANIMATION
+  ========================================= */
+
+  @keyframes mobileBeddingFade {
+    from {
+      opacity: 0.55;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .mobile-bedding {
+    --mobile-card-width: 76%;
+    --mobile-card-edge: 12%;
+    --mobile-card-gap: 7px;
+
+    padding-top: 28px;
+    padding-bottom: 26px;
+  }
+
+  .mobile-bedding-header {
+    margin-bottom: 20px;
+  }
+
+  .mobile-bedding-header h2 {
+    font-size: 25px;
+  }
+
+  .mobile-bedding-stars {
+    gap: 2px;
+  }
+
+  .mobile-bedding-stars svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .mobile-bedding-reviews {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bedding-main-image,
+  .mobile-bedding-info {
+    animation: none;
+  }
+
+  .mobile-bedding-progress-active {
+    transition: none;
+  }
+}

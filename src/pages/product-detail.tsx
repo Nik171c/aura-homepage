@@ -1,16 +1,24 @@
 import { useState, useRef, useEffect } from "react";
-import StickyPurchaseBar from "../components/sticky-purchase-bar/sticky-purchase-bar";
 import CompleteTheLook from "../components/complete-the-look/complete-the-look";
 import RecommendedForYou from "../components/recommended-for-you/recommended-for-you";
 import CustomerReviews from "../components/customer-reviews/customer-reviews";
 import RecentlyViewed from "../components/products/recently-viewed";
 import ProductPurchaseSection from "../components/products/product-purchase-section";
+import VirtualTryOn from "../components/virtual-try-on/virtual-try-on";
+import MobileBreadcrumbs from "../mobile/components/mobile-breadcrumbs";
+import StickyPurchaseBar, {
+  usePurchaseBar,
+  type OrderProduct,
+  type Order,
+} from "../components/sticky-purchase-bar/sticky-purchase-bar";
+import "./product-detail.css";
 import type {
   CSSProperties,
   PointerEvent as ReactPointerEvent,
   ReactNode,
 } from "react";
 import {
+  Sparkles,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -77,13 +85,6 @@ const gallery = [
 ];
 
 type GalleryItem = (typeof gallery)[number];
-
-type ExtraOrderItem = {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-};
 
 const clampNum = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -206,6 +207,33 @@ function LensPanel({
           {hint}
         </div>
       )}
+      {/* =========================================
+    PRODUCT BREADCRUMBS
+========================================= */}
+
+      <nav className="product-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+
+        <span className="product-breadcrumb-separator" aria-hidden="true">
+          /
+        </span>
+
+        <a href="/catalog">Bedding</a>
+
+        <span className="product-breadcrumb-separator" aria-hidden="true">
+          /
+        </span>
+
+        <a href="/catalog">All Bedding Sets</a>
+
+        <span className="product-breadcrumb-separator" aria-hidden="true">
+          /
+        </span>
+
+        <span className="product-breadcrumb-current" aria-current="page">
+          {product.name}
+        </span>
+      </nav>
 
       {children}
     </div>
@@ -550,57 +578,145 @@ function ZoomViewer({
 ========================================================= */
 
 export default function ProductDetail() {
-  const [extraItems, setExtraItems] = useState<ExtraOrderItem[]>([]);
+  /* =========================================
+   MAIN PRODUCT
+========================================= */
 
-  const addExtraItem = (product: {
-    id: string;
+  const mainProduct: OrderProduct = {
+    id: product.id,
+    name: product.name,
+    unitPrice: product.unitPrice,
+    image: "/images/products/bedding-set.jpg",
+
+    isSet: true,
+
+    sizes: ["150 × 220 cm", "200 × 220 cm", "220 × 240 cm"],
+  };
+
+  /* =========================================
+   PURCHASE BAR
+========================================= */
+
+  const purchaseBar = usePurchaseBar(mainProduct, "200 × 220 cm");
+
+  /* =========================================
+   EXTRA PRODUCTS
+========================================= */
+
+  const extraProducts: OrderProduct[] = [
+    {
+      id: "bed-runner",
+      name: "Bed Runner",
+      unitPrice: 2490,
+      image: "/images/products/bed-runner.jpg",
+
+      sizes: ["70 × 240 cm", "70 × 260 cm", "70 × 280 cm"],
+    },
+
+    {
+      id: "pillowcase",
+      name: "Pillowcase",
+      unitPrice: 390,
+
+      image: "/images/products/pillow-1.jpg",
+
+      sizes: ["50 × 70 cm", "70 × 100 cm"],
+    },
+
+    {
+      id: "duvet-cover",
+      name: "Duvet Cover",
+      unitPrice: 1290,
+      image: "/images/products/duvet-cover.jpg",
+
+      sizes: ["150 × 220 cm", "200 × 220 cm", "220 × 240 cm"],
+    },
+
+    {
+      id: "bed-sheet",
+      name: "Bed Sheet",
+      unitPrice: 790,
+      image: "/images/products/bed-sheet.jpg",
+
+      sizes: ["90 × 200 cm", "140 × 200 cm", "160 × 200 cm", "180 × 200 cm"],
+    },
+  ];
+
+  /* =========================================
+   ADD EXTRA PRODUCT
+========================================= */
+
+  /* =========================================
+   ADD EXTRA PRODUCT
+========================================= */
+
+  const handleAddExtra = (item: {
+    id: string | number;
     name: string;
-    price: number;
+    price?: number;
   }) => {
-    setExtraItems((previous) => {
-      const existing = previous.find((item) => item.id === product.id);
+    console.log("Selected product:", item);
 
-      if (existing) {
-        return previous.map((item) =>
-          item.id === product.id
-            ? {
-                ...item,
-                quantity: item.quantity + 1,
-              }
-            : item,
-        );
-      }
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .trim()
+        .replace(/[\s_-]/g, "");
 
-      return [
-        ...previous,
-        {
-          ...product,
-          quantity: 1,
-        },
-      ];
-    });
-  };
-
-  const changeExtraQuantity = (id: string, delta: number) => {
-    setExtraItems((previous) =>
-      previous
-        .map((item) =>
-          item.id === id
-            ? {
-                ...item,
-                quantity: item.quantity + delta,
-              }
-            : item,
-        )
-        .filter((item) => item.quantity > 0),
+    const selectedProduct = extraProducts.find(
+      (extra) =>
+        normalize(String(extra.id)) === normalize(String(item.id)) ||
+        normalize(extra.name) === normalize(item.name),
     );
+
+    if (!selectedProduct) {
+      console.error("Product not found:", item);
+      return;
+    }
+
+    purchaseBar.addExtraItem(selectedProduct);
+
+    console.log("Added to panel:", selectedProduct);
+  };
+  /* =========================================
+   ADD TO CART
+========================================= */
+
+  const handleAddToCart = (order: Order) => {
+    const savedCart = JSON.parse(localStorage.getItem("aura-cart") || "[]");
+
+    const updatedCart = [...savedCart, ...order.items];
+
+    localStorage.setItem("aura-cart", JSON.stringify(updatedCart));
+
+    window.dispatchEvent(new Event("aura-cart-updated"));
+
+    console.log("AURA CART:", updatedCart);
+    console.log("TOTAL:", order.total);
   };
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  /* =========================================
+   BUY IN ONE CLICK
+========================================= */
+
+  const handleBuyNow = (order: Order) => {
+    sessionStorage.setItem("aura-checkout", JSON.stringify(order));
+
+    console.log("AURA CHECKOUT:", order);
+  };
+
+  const [activeIndex, setActiveIndex] = useState(() => {
+    const view = new URLSearchParams(window.location.search).get("view");
+
+    const index = gallery.findIndex((item) => item.type === view);
+
+    return index >= 0 ? index : 0;
+  });
 
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
   const [lensMode, setLensMode] = useState(false);
+  const [lensTryOnOpen, setLensTryOnOpen] = useState(false);
 
   const recentlyViewedProduct = {
     id: product.id,
@@ -626,41 +742,40 @@ export default function ProductDetail() {
   const openImage = (index: number) => {
     setViewerIndex(index);
   };
-  const [isOrderBarHidden, setIsOrderBarHidden] = useState(false);
 
-  const footerTriggerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const updatePurchaseBar = () => {
-      const trigger = footerTriggerRef.current;
-
-      if (!trigger) return;
-
-      const triggerTop = trigger.getBoundingClientRect().top;
-
-      setIsOrderBarHidden(triggerTop <= window.innerHeight + 130);
-    };
-
-    updatePurchaseBar();
-
-    window.addEventListener("scroll", updatePurchaseBar, {
-      passive: true,
-    });
-
-    window.addEventListener("resize", updatePurchaseBar);
-
-    return () => {
-      window.removeEventListener("scroll", updatePurchaseBar);
-      window.removeEventListener("resize", updatePurchaseBar);
-    };
-  }, []);
+  /* =========================================
+   HIDE PURCHASE BAR BEFORE FOOTER
+========================================= */
 
   // ADDITIONAL PRODUCTS — ADD TO CART
 
   return (
     <div className="aura-product-page">
-      {/* FULL-SCREEN AURA CAROUSEL */}
+      {/* MOBILE NAVIGATION */}
 
+      <MobileBreadcrumbs page="product" />
+      {/* FULL-SCREEN AURA CAROUSEL */}
+      {/* =========================================
+    PRODUCT BREADCRUMBS
+========================================= */}
+
+      <nav className="aura-product-breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="/catalog">Bedding</a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="/catalog">All Bedding Sets</a>
+
+        <span aria-hidden="true">/</span>
+
+        <span className="aura-breadcrumb-current" aria-current="page">
+          {product.name}
+        </span>
+      </nav>
       <section className="aura-gallery-section">
         <div className="aura-product-gallery">
           {gallery.map((item, index) => {
@@ -746,6 +861,37 @@ export default function ProductDetail() {
                       </button>
                     </>
                   )}
+                  {position === 0 && (
+                    <div className="aura-lens-bottom-actions">
+                      <button
+                        type="button"
+                        className="ctl-tryon-button aura-lens-tryon-button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setLensTryOnOpen(true);
+                        }}
+                      >
+                        <Sparkles size={16} strokeWidth={1.5} />
+                        <span>Try in your room</span>
+                        <span className="ctl-beta">BETA</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={`aura-lens-fabric-button ${lensMode ? "is-active" : ""}`}
+                        aria-pressed={lensMode}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setLensMode((value) => !value);
+                        }}
+                      >
+                        <Search size={17} strokeWidth={1.5} />
+                        <span>Examine the fabric closely</span>
+                        <span className="aura-fabric-switch" aria-hidden="true">
+                          <span className="aura-fabric-switch-thumb" />
+                        </span>
+                      </button>
+                    </div>
+                  )}
                 </LensPanel>
               </div>
             );
@@ -774,25 +920,6 @@ export default function ProductDetail() {
               />
             ))}
           </div>
-
-          {/* FABRIC MAGNIFIER */}
-
-          <button
-            type="button"
-            className={`aura-lens-toggle ${lensMode ? "active" : ""}`}
-            onClick={() => setLensMode((value) => !value)}
-            aria-pressed={lensMode}
-          >
-            <Search size={18} />
-
-            <span>
-              {lensMode
-                ? "Turn off fabric magnifier"
-                : "Examine the fabric closely"}
-            </span>
-
-            <i className="aura-lens-switch" aria-hidden="true" />
-          </button>
         </div>
       </section>
 
@@ -807,14 +934,20 @@ export default function ProductDetail() {
 
       {/* COMPLETE THE LOOK */}
 
+      {/* COMPLETE THE LOOK */}
+
       <CompleteTheLook
         productImage="/images/products/bed-1.jpg"
-        onAddExtra={addExtraItem}
+        onAddExtra={handleAddExtra}
       />
 
       {/* RECOMMENDED FOR YOU */}
 
       <RecommendedForYou />
+
+      {/* =========================================
+    RECENTLY VIEWED
+========================================= */}
 
       {/* RECENTLY VIEWED */}
 
@@ -835,32 +968,44 @@ export default function ProductDetail() {
         />
       )}
 
-      {/* STICKY PURCHASE BAR */}
+      {/* =========================================
+    AURA DESIGN STUDIO
+========================================= */}
 
-      <div
-        className={`aura-purchase-wrapper ${
-          isOrderBarHidden ? "aura-purchase-wrapper--hidden" : ""
-        }`}
-      >
-        {/* FOOTER TRIGGER */}
+      {lensTryOnOpen && (
+        <VirtualTryOn
+          onClose={() => setLensTryOnOpen(false)}
+          onAdd={(order) => {
+            const id = `studio-${crypto.randomUUID()}`;
 
-        <div
-          ref={footerTriggerRef}
-          className="aura-footer-trigger"
-          aria-hidden="true"
+            const previousOrders = JSON.parse(
+              sessionStorage.getItem("aura-studio-orders") || "[]",
+            );
+
+            const newOrder = {
+              id,
+              ...order,
+            };
+
+            sessionStorage.setItem(
+              "aura-studio-orders",
+
+              JSON.stringify([...previousOrders, newOrder]),
+            );
+
+            console.log("AURA Studio order:", newOrder);
+          }}
         />
+      )}
+      {/* =========================================
+        STICKY PURCHASE BAR
+    ========================================= */}
 
-        {/* STICKY PURCHASE BAR */}
-
-        {!isOrderBarHidden && (
-          <StickyPurchaseBar
-            productName={product.name}
-            productPrice={product.unitPrice}
-            extraItems={extraItems}
-            onChangeExtraQuantity={changeExtraQuantity}
-          />
-        )}
-      </div>
+      <StickyPurchaseBar
+        bar={purchaseBar}
+        onAddToCart={handleAddToCart}
+        onBuyNow={handleBuyNow}
+      />
     </div>
   );
 }

@@ -1,491 +1,635 @@
-import { useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
-import {
-  Layers,
-  Square,
-  BedDouble,
-  Package,
-  ShoppingBag,
-  Info,
-  X,
-  Minus,
-  Plus,
-  Check,
-} from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
+
+import { ChevronDown, ShoppingBag, X } from "lucide-react";
+
 import "./sticky-purchase-bar.css";
 
-type ComponentId = "set" | "duvet" | "sheet" | "pillowcases";
+/* =========================================
+   PRODUCT TYPES
+========================================= */
 
-type SizeOption = {
-  id: string;
-  label: string;
-  description?: string;
-};
-
-type ProductComponent = {
-  id: ComponentId;
+export type OrderProduct = {
+  id: string | number;
   name: string;
-  price: number;
-  icon: ReactNode;
+  image: string;
+  unitPrice: number;
+  sizes: readonly string[];
+  isSet?: boolean;
 };
 
-type ComponentData = {
-  id: ComponentId;
-  title: string;
-  sizes: SizeOption[];
-  specifications: [string, string][];
-  packSize: string;
+/* =========================================
+   PRODUCT ROW
+========================================= */
+
+type Row = {
+  product: OrderProduct;
+  qty: number[];
 };
 
-type StickyPurchaseBarProps = {
-  productName: string;
-  productPrice: number;
-  extraItems: { id: string; name: string; price: number; quantity: number }[];
-  onChangeExtraQuantity: (id: string, delta: number) => void;
+/* =========================================
+   ORDER TYPES
+========================================= */
+
+export type Order = {
+  items: {
+    id: string | number;
+    name: string;
+    size: string;
+    quantity: number;
+    unitPrice: number;
+  }[];
+
+  total: number;
 };
 
-const components: ProductComponent[] = [
-  {
-    id: "set",
-    name: "Set",
-    price: 2490,
-    icon: <Layers />,
-  },
-  {
-    id: "duvet",
-    name: "Duvet Cover",
-    price: 1290,
-    icon: <Square />,
-  },
-  {
-    id: "sheet",
-    name: "Bed Sheet",
-    price: 990,
-    icon: <BedDouble />,
-  },
-  {
-    id: "pillowcases",
-    name: "Pillowcases",
-    price: 490,
-    icon: <Package />,
-  },
-];
+type Action = (order: Order) => void | Promise<void>;
 
-const componentData: ComponentData[] = [
-  {
-    id: "set",
-    title: "Complete Bedding Set",
-    sizes: [
-      { id: "single", label: "Single", description: "150 × 220 cm" },
-      { id: "double", label: "Double", description: "200 × 220 cm" },
-      { id: "euro", label: "Euro", description: "220 × 240 cm" },
-    ],
-    specifications: [
-      ["Material", "Sateen, 100% Egyptian cotton"],
-      ["Thread count", "300 TC (≈ 120 g/m²)"],
-      ["Weave", "Sateen"],
-      ["Finishing", "Double-stitched seams"],
-    ],
-    packSize: "1 complete set",
-  },
-  {
-    id: "duvet",
-    title: "Duvet Cover",
-    sizes: [
-      { id: "single", label: "Single", description: "150 × 220 cm" },
-      { id: "double", label: "Double", description: "200 × 220 cm" },
-      { id: "euro", label: "Euro", description: "220 × 240 cm" },
-    ],
-    specifications: [
-      ["Material", "Sateen, 100% Egyptian cotton"],
-      ["Thread count", "300 TC (≈ 120 g/m²)"],
-      ["Closure", "Envelope / button closure"],
-      ["Finishing", "Double-stitched seams"],
-    ],
-    packSize: "1 pc.",
-  },
-  {
-    id: "sheet",
-    title: "Bed Sheet",
-    sizes: [
-      { id: "single", label: "Single", description: "180 × 260 cm" },
-      { id: "double", label: "Double", description: "220 × 260 cm" },
-      { id: "euro", label: "Euro", description: "240 × 260 cm" },
-    ],
-    specifications: [
-      ["Material", "Sateen, 100% Egyptian cotton"],
-      ["Thread count", "300 TC (≈ 120 g/m²)"],
-      ["Type", "Flat sheet"],
-      ["Finishing", "Double-stitched seams"],
-    ],
-    packSize: "1 pc.",
-  },
-  {
-    id: "pillowcases",
-    title: "Pillowcases",
-    sizes: [
-      { id: "standard", label: "50 × 70 cm", description: "Standard" },
-      { id: "square", label: "70 × 70 cm", description: "Euro / Square" },
-    ],
-    specifications: [
-      ["Material", "Sateen, 100% Egyptian cotton"],
-      ["Thread count", "300 TC (≈ 120 g/m²)"],
-      ["Closure", "Envelope flap"],
-      ["Finishing", "Double-stitched seams"],
-    ],
-    packSize: "2 pcs.",
-  },
-];
+/* =========================================
+   HELPERS
+========================================= */
 
-const formatPrice = (price: number) =>
-  `${new Intl.NumberFormat("en-NO", {
-    maximumFractionDigits: 0,
-  }).format(price)} kr`;
+const key = (product: OrderProduct) => String(product.id);
 
-export default function StickyPurchaseBar({
-  productName,
-  productPrice,
-  extraItems,
-  onChangeExtraQuantity,
-}: StickyPurchaseBarProps) {
-  const [activeComponent, setActiveComponent] = useState<ComponentId>("set");
+/* PRICE FORMAT */
 
-  const [openComponent, setOpenComponent] = useState<ComponentId | null>(null);
+const money = (value: number) =>
+  new Intl.NumberFormat("nb-NO", {
+    maximumFractionDigits: 2,
+  }).format(value) + " kr";
 
-  const [quantity, setQuantity] = useState(24);
+/* TOTAL QUANTITY */
 
-  const [visible, setVisible] = useState(true);
+const count = (quantities: number[]) =>
+  quantities.reduce((sum, quantity) => sum + quantity, 0);
 
-  // Each product component keeps its own selected size.
-  const [selectedSizes, setSelectedSizes] = useState<
-    Record<ComponentId, string>
-  >({
-    set: "double",
-    duvet: "double",
-    sheet: "double",
-    pillowcases: "standard",
-  });
+/* =========================================
+   CREATE PRODUCT ROW
+========================================= */
 
-  const selected = components.find((item) => item.id === activeComponent)!;
+function newRow(product: OrderProduct, size = product.sizes[0]): Row {
+  if (
+    !product.sizes.includes(size) ||
+    !Number.isFinite(product.unitPrice) ||
+    product.unitPrice < 0
+  ) {
+    throw new Error("Invalid size or price: " + product.name);
+  }
 
-  const unitPrice = activeComponent === "set" ? productPrice : selected.price;
+  return {
+    product,
 
-  const selectedComponent = openComponent
-    ? componentData.find((item) => item.id === openComponent)
-    : undefined;
-
-  const totalPrice = useMemo(
-    () =>
-      unitPrice * quantity +
-      extraItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [unitPrice, quantity, extraItems],
-  );
-
-  const handleComponentClick = (id: ComponentId) => {
-    setActiveComponent(id);
-    setOpenComponent(id);
+    qty: product.sizes.map((item) => Number(item === size)),
   };
+}
 
-  const handleSizeChange = (id: ComponentId, sizeId: string) => {
-    setSelectedSizes((previous) => ({
-      ...previous,
-      [id]: sizeId,
-    }));
+/* =========================================
+   PURCHASE BAR HOOK
+========================================= */
+
+export function usePurchaseBar(main: OrderProduct, initialSize?: string) {
+  /* MAIN PRODUCT ALWAYS FIRST */
+
+  const [rows, setRows] = useState<Row[]>(() => [newRow(main, initialSize)]);
+
+  /* =========================================
+     ADD EXTRA PRODUCT
+  ========================================= */
+
+  function addExtraItem(product: OrderProduct, size = product.sizes[0]) {
+    const added = newRow(product, size);
+
+    setRows((prev) => {
+      const found = prev.find((row) => key(row.product) === key(product));
+
+      /* NEW PRODUCT */
+
+      if (!found) {
+        return [...prev, added];
+      }
+
+      /* CHECK AVAILABLE SIZES */
+
+      if (!found.product.sizes.includes(size)) {
+        throw new Error("Inconsistent sizes for " + product.name);
+      }
+
+      /* INCREASE EXISTING PRODUCT QUANTITY */
+
+      return prev.map((row) =>
+        row === found
+          ? {
+              ...row,
+
+              qty: row.qty.map((quantity, index) =>
+                row.product.sizes[index] === size ? quantity + 1 : quantity,
+              ),
+            }
+          : row,
+      );
+    });
+  }
+
+  /* =========================================
+     APPLY SELECTED QUANTITIES
+  ========================================= */
+
+  function apply(row: Row) {
+    setRows((prev) =>
+      prev.map((item) => (key(item.product) === key(row.product) ? row : item)),
+    );
+  }
+
+  /* =========================================
+     REMOVE EXTRA PRODUCT
+  ========================================= */
+
+  function remove(id: string) {
+    setRows((prev) =>
+      prev.filter((row, index) => index === 0 || key(row.product) !== id),
+    );
+  }
+
+  return {
+    rows,
+    addExtraItem,
+    apply,
+    remove,
   };
+}
 
-  const decreaseQuantity = () => {
-    setQuantity((current) => Math.max(1, current - 1));
-  };
+/* =========================================
+   PURCHASE BAR TYPE
+========================================= */
 
-  const increaseQuantity = () => {
-    setQuantity((current) => current + 1);
-  };
+type Bar = ReturnType<typeof usePurchaseBar>;
 
-  // Hide the sticky bar when the actual page footer enters the viewport.
+/* =========================================
+   SIZE AND QUANTITY MODAL
+========================================= */
+
+type EditorProps = {
+  row: Row;
+  close: () => void;
+  apply: Bar["apply"];
+};
+
+function Editor({ row, close, apply }: EditorProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  const [qty, setQty] = useState<number[]>(row.qty);
+
+  const product = row.product;
+
+  /* OPEN MODAL */
+
   useEffect(() => {
-    const footer = document.querySelector<HTMLElement>("#site-footer");
+    const element = ref.current;
 
-    if (!footer) {
-      setVisible(true);
+    if (!element) return;
+
+    element.showModal();
+
+    return () => {
+      element.close();
+    };
+  }, []);
+
+  /* =========================================
+     CHANGE QUANTITY
+  ========================================= */
+
+  function change(index: number, value: number) {
+    if (!Number.isSafeInteger(value) || value < 0) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(!entry.isIntersecting);
-      },
-      { threshold: 0.01 },
+    setQty((old) =>
+      old.map((quantity, itemIndex) =>
+        index === itemIndex ? value : quantity,
+      ),
     );
+  }
 
-    observer.observe(footer);
+  /* =========================================
+     MODAL CONTENT
+  ========================================= */
 
-    return () => observer.disconnect();
-  }, []);
+  return createPortal(
+    <dialog
+      ref={ref}
+      className="apb-modal"
+      aria-label="Customize your order"
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          close();
+        }
+      }}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
 
-  const handleAddToCart = () => {
-    console.log("Add to cart:", {
-      component: activeComponent,
-      size: selectedSizes[activeComponent],
-      quantity,
-      unitPrice,
-      productName,
-      extraItems,
-      totalPrice,
-    });
-  };
+          if (count(qty) > 0) {
+            apply({
+              product,
+              qty,
+            });
 
-  const handleBuyNow = () => {
-    console.log("Buy in 1 Click:", {
-      component: activeComponent,
-      size: selectedSizes[activeComponent],
-      quantity,
-      unitPrice,
-      productName,
-      extraItems,
-      totalPrice,
-    });
-  };
+            close();
+          }
+        }}
+      >
+        {/* MODAL HEADER */}
 
-  if (!visible) return null;
-
-  return (
-    <div className="aura-sticky-wrapper">
-      {/* COMPONENT DETAILS POPOVER */}
-
-      {selectedComponent && (
-        <div
-          className="aura-details-popover"
-          role="dialog"
-          aria-label={`${selectedComponent.title} specifications`}
-        >
-          <button
-            type="button"
-            className="aura-popover-close"
-            onClick={() => setOpenComponent(null)}
-            aria-label="Close specifications"
-          >
-            <X size={17} />
+        <header>
+          Customize your order
+          <button type="button" aria-label="Close" onClick={close}>
+            <X size={19} strokeWidth={1.5} />
           </button>
+        </header>
 
-          <h3>{selectedComponent.title}</h3>
+        {/* CURRENT PRODUCT NAME */}
 
-          <p className="aura-popover-subtitle">{productName}</p>
+        <strong>{product.name}</strong>
 
-          <div className="aura-popover-divider" />
+        {/* =====================================
+            AVAILABLE SIZES
+        ===================================== */}
 
-          <h4>
-            {openComponent === "pillowcases"
-              ? "Pillowcase size"
-              : openComponent === "set"
-                ? "Set size"
-                : openComponent === "duvet"
-                  ? "Duvet cover size"
-                  : "Bed sheet size"}
-          </h4>
+        {product.sizes.map((size, index) => (
+          <div className="apb-size" key={size}>
+            {/* SIZE — LEFT */}
 
-          <div className="aura-size-list">
-            {selectedComponent.sizes.map((size) => {
-              const isSelected =
-                selectedSizes[selectedComponent.id] === size.id;
+            <span>{size}</span>
 
-              return (
-                <button
-                  type="button"
-                  key={size.id}
-                  className={`aura-size-option ${isSelected ? "active" : ""}`}
-                  onClick={() =>
-                    handleSizeChange(selectedComponent.id, size.id)
-                  }
-                  aria-pressed={isSelected}
-                >
-                  <span className="aura-size-radio">
-                    {isSelected && <Check size={12} />}
-                  </span>
+            {/* QUANTITY — RIGHT */}
 
-                  <span>
-                    <strong>{size.label}</strong>
+            <div>
+              {/* MINUS */}
 
-                    {size.description && <small>{size.description}</small>}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+              <button
+                type="button"
+                aria-label={`Decrease ${size}`}
+                disabled={qty[index] === 0}
+                onClick={() => change(index, qty[index] - 1)}
+              >
+                −
+              </button>
 
-          <div className="aura-popover-divider" />
+              {/* QUANTITY INPUT */}
 
-          <h4>Specifications</h4>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                placeholder="0"
+                aria-label={`Quantity ${size}`}
+                value={qty[index] || ""}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) => change(index, Number(e.target.value))}
+              />
 
-          <div className="aura-specifications">
-            {selectedComponent.specifications.map(([label, value]) => (
-              <div className="aura-spec-row" key={label}>
-                <span>{label}</span>
+              {/* PLUS */}
 
-                <strong>{value}</strong>
-              </div>
-            ))}
-
-            <div className="aura-spec-row" key="pack-size">
-              <span>Pack size</span>
-
-              <strong>{selectedComponent.packSize}</strong>
+              <button
+                type="button"
+                aria-label={`Increase ${size}`}
+                onClick={() => change(index, qty[index] + 1)}
+              >
+                +
+              </button>
             </div>
           </div>
+        ))}
 
-          <div className="aura-care-icons">
-            <span>40°</span>
-            <span>△</span>
-            <span>◎</span>
-            <span>♨</span>
-            <span>P</span>
-          </div>
+        {/* =====================================
+            TOTAL PRODUCT QUANTITY
+        ===================================== */}
 
-          <div className="aura-popover-pointer" />
+        <div className="apb-size">
+          <b>Total</b>
+
+          <b>
+            {count(qty)}{" "}
+            {product.isSet ? (count(qty) === 1 ? "set" : "sets") : "pcs."}
+          </b>
         </div>
-      )}
 
-      {extraItems.length > 0 && (
-        <div
-          className="aura-extra-order"
-          style={{
-            background: "#fff",
-            color: "#172b38",
-            padding: "8px 16px",
-            maxHeight: "160px",
-            overflowY: "auto",
-          }}
-        >
-          {extraItems.map((item) => (
-            <div
-              key={item.id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                flexWrap: "wrap",
-              }}
-            >
-              <span style={{ flex: 1 }}>{item.name}</span>
+        {/* =====================================
+            APPLY SELECTION
+        ===================================== */}
+
+        <button type="submit" className="apb-gold" disabled={count(qty) === 0}>
+          Apply selection
+        </button>
+      </form>
+    </dialog>,
+
+    document.body,
+  );
+}
+
+/* =========================================
+   STICKY PURCHASE BAR PROPS
+========================================= */
+
+type StickyPurchaseBarProps = {
+  bar: Bar;
+  onBuyNow: Action;
+  onAddToCart: Action;
+};
+
+/* =========================================
+   STICKY PURCHASE BAR
+========================================= */
+
+export default function StickyPurchaseBar({
+  bar,
+  onBuyNow,
+  onAddToCart,
+}: StickyPurchaseBarProps) {
+  /* =========================================
+     STATE
+  ========================================= */
+
+  const [editing, setEditing] = useState<string | null>(null);
+
+  const [busy, setBusy] = useState(false);
+
+  const [error, setError] = useState(false);
+  /* =========================================
+   HIDE PANEL BEFORE RECENTLY VIEWED
+========================================= */
+
+  const [hidePurchaseBar, setHidePurchaseBar] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      const recentlyViewed = document.querySelector<HTMLElement>(
+        ".recently-viewed-section",
+      );
+
+      const footer = document.querySelector<HTMLElement>("footer");
+
+      const target = recentlyViewed || footer;
+
+      if (!target) {
+        setHidePurchaseBar(false);
+        return;
+      }
+
+      const targetTop = target.getBoundingClientRect().top;
+
+      const screenHeight = window.innerHeight;
+
+      // Скрываем панель за 100 px до раздела
+
+      const hideOffset = 100;
+
+      setHidePurchaseBar(targetTop <= screenHeight + hideOffset);
+    };
+
+    updateVisibility();
+
+    window.addEventListener("scroll", updateVisibility, {
+      passive: true,
+      capture: true,
+    });
+
+    window.addEventListener("resize", updateVisibility);
+
+    const resizeObserver = new ResizeObserver(updateVisibility);
+
+    resizeObserver.observe(document.body);
+
+    const mutationObserver = new MutationObserver(updateVisibility);
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+    /* =========================================
+   HIDE PURCHASE BAR
+========================================= */
+
+    return () => {
+      window.removeEventListener("scroll", updateVisibility, true);
+
+      window.removeEventListener("resize", updateVisibility);
+
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, []);
+
+  /* =========================================
+     ACTIVE PRODUCT
+  ========================================= */
+
+  const active = bar.rows.find((row) => key(row.product) === editing);
+
+  /* =========================================
+     CREATE ORDER ITEMS
+  ========================================= */
+
+  const items = bar.rows.flatMap(({ product, qty }) =>
+    product.sizes.flatMap((size, index) =>
+      qty[index] > 0
+        ? [
+            {
+              id: product.id,
+              name: product.name,
+
+              unitPrice: product.unitPrice,
+
+              size,
+
+              quantity: qty[index],
+            },
+          ]
+        : [],
+    ),
+  );
+
+  /* =========================================
+     TOTAL ORDER PRICE
+  ========================================= */
+
+  const total =
+    items.reduce(
+      (sum, item) => sum + Math.round(item.unitPrice * 100) * item.quantity,
+
+      0,
+    ) / 100;
+
+  /* =========================================
+     BUY NOW / ADD TO CART
+  ========================================= */
+
+  async function submit(action: Action) {
+    if (busy) return;
+
+    setBusy(true);
+
+    setError(false);
+
+    try {
+      await action({
+        items,
+        total,
+      });
+    } catch (error) {
+      console.error("Purchase action failed:", error);
+
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (hidePurchaseBar) {
+    return null;
+  }
+
+  /* =========================================
+     RENDER
+  ========================================= */
+
+  return (
+    <>
+      {/* =====================================
+          STICKY PANEL
+      ===================================== */}
+      <div className="apb" role="region" aria-label="Purchase options">
+        {/* =====================================
+            PRODUCT LIST
+        ===================================== */}
+
+        <div className="apb-list">
+          {bar.rows.map(({ product, qty }, index) => (
+            <div className="apb-row" key={key(product)}>
+              {/* =================================
+                    PRODUCT IMAGE
+                ================================= */}
+
+              <img src={product.image} alt={product.name} />
+
+              {/* =================================
+                    PRODUCT NAME AND UNIT PRICE
+                ================================= */}
+
+              <div>
+                {product.name}
+
+                <b>{money(product.unitPrice)}</b>
+              </div>
+
+              {/* =================================
+                    SELECTED SIZES AND QUANTITIES
+                ================================= */}
 
               <button
                 type="button"
-                aria-label={`Remove one ${item.name}`}
-                onClick={() => onChangeExtraQuantity(item.id, -1)}
+                className="apb-summary"
+                aria-haspopup="dialog"
+                aria-expanded={editing === key(product)}
+                disabled={busy}
+                onClick={() => setEditing(key(product))}
               >
-                <Minus size={14} />
+                {/* SELECTED SIZES */}
+
+                {product.sizes
+                  .flatMap((size, sizeIndex) =>
+                    qty[sizeIndex] > 0 ? [`${size} × ${qty[sizeIndex]}`] : [],
+                  )
+                  .join(" · ")}
+
+                {/* TOTAL NUMBER OF ITEMS */}
+
+                <small>
+                  {count(qty)}{" "}
+                  {product.isSet ? (count(qty) === 1 ? "set" : "sets") : "pcs."}
+                </small>
+
+                <ChevronDown size={16} strokeWidth={1.5} />
               </button>
 
-              <span>{item.quantity}</span>
+              {/* =================================
+                    REMOVE EXTRA PRODUCT
+                ================================= */}
 
-              <button
-                type="button"
-                aria-label={`Add one ${item.name}`}
-                onClick={() => onChangeExtraQuantity(item.id, 1)}
-              >
-                <Plus size={14} />
-              </button>
-
-              <strong>{formatPrice(item.price * item.quantity)}</strong>
+              {index > 0 && (
+                <button
+                  type="button"
+                  className="apb-remove"
+                  disabled={busy}
+                  aria-label={`Remove ${product.name}`}
+                  onClick={() => bar.remove(key(product))}
+                >
+                  <X size={18} strokeWidth={1.5} />
+                </button>
+              )}
             </div>
           ))}
         </div>
-      )}
 
-      {/* STICKY PURCHASE BAR */}
+        {/* =====================================
+            TOTAL AND PURCHASE BUTTONS
+        ===================================== */}
 
-      <section className="aura-sticky-bar">
-        {/* PRODUCT NAME AND PRICE */}
+        <div className="apb-actions">
+          {/* TOTAL PRICE */}
 
-        <div className="aura-product-info">
-          <div className="aura-brand">A U R A</div>
-
-          <h2>{productName}</h2>
-
-          <div className="aura-total-price">{formatPrice(totalPrice)}</div>
-        </div>
-
-        {/* ORDER COMPONENTS */}
-
-        <div className="aura-components-section">
-          <div className="aura-section-heading">
-            Order components
-            <Info size={15} />
+          <div aria-live="polite">
+            Total
+            <b>{money(total)}</b>
           </div>
 
-          <div className="aura-components">
-            {components.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                className={`aura-component ${
-                  activeComponent === item.id ? "active" : ""
-                }`}
-                onClick={() => handleComponentClick(item.id)}
-                aria-pressed={activeComponent === item.id}
-              >
-                <span className="aura-component-icon">
-                  {activeComponent === item.id ? (
-                    <Check size={15} />
-                  ) : (
-                    <span className="aura-empty-circle" />
-                  )}
+          {/* BUY IN 1 CLICK */}
 
-                  {item.icon}
-                </span>
-
-                <span>{item.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* QUANTITY */}
-
-        <div className="aura-quantity-section">
-          <div className="aura-section-heading">Quantity, pcs.</div>
-
-          <div className="aura-quantity-control">
-            <button
-              type="button"
-              onClick={decreaseQuantity}
-              aria-label="Decrease quantity"
-            >
-              <Minus size={16} />
-            </button>
-
-            <span>{quantity}</span>
-
-            <button
-              type="button"
-              onClick={increaseQuantity}
-              aria-label="Increase quantity"
-            >
-              <Plus size={16} />
-            </button>
-          </div>
-        </div>
-
-        {/* PRICE ACTIONS */}
-
-        <div className="aura-actions">
           <button
             type="button"
-            className="aura-buy-button"
-            onClick={handleBuyNow}
+            disabled={busy}
+            className="apb-gold"
+            onClick={() => submit(onBuyNow)}
           >
-            <span>Buy in 1 Click</span>
+            Buy in 1 Click
           </button>
 
+          {/* ADD TO CART */}
+
           <button
             type="button"
-            className="aura-cart-button"
-            onClick={handleAddToCart}
+            disabled={busy}
+            onClick={() => submit(onAddToCart)}
           >
-            <ShoppingBag size={19} />
+            <ShoppingBag size={16} strokeWidth={1.5} />
             Add to Cart
           </button>
+
+          {/* ERROR MESSAGE */}
+
+          {error && (
+            <small role="alert">
+              Could not complete this action. Please try again.
+            </small>
+          )}
         </div>
-      </section>
-    </div>
+      </div>
+
+      {/* =====================================
+          SIZE AND QUANTITY MODAL
+      ===================================== */}
+
+      {active && (
+        <Editor
+          key={editing}
+          row={active}
+          apply={bar.apply}
+          close={() => setEditing(null)}
+        />
+      )}
+    </>
   );
 }

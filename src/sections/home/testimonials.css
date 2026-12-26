@@ -1,0 +1,519 @@
+/* =========================================
+   AURA — INSTAGRAM TESTIMONIALS
+========================================= */
+
+.aura-instagram {
+  width: 100%;
+  padding: 65px 0 45px;
+
+  background-color: #f3eee6;
+  color: #30271e;
+
+  overflow: hidden;
+}
+
+.aura-instagram,
+.aura-instagram * {
+  box-sizing: border-box;
+}
+
+.aura-instagram-container {
+  width: 100%;
+  max-width: 1800px;
+
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.aura-instagram-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.aura-instagram-header h2 {
+  margin: 0 0 10px;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+
+  color: #30271e;
+}
+
+.aura-instagram-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+
+  color: #51473c;
+}
+
+.aura-instagram-subtitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.aura-instagram-subtitle a:hover {
+  text-decoration: underline;
+}
+
+.aura-instagram-subtitle strong {
+  font-weight: 500;
+}
+
+.aura-instagram-dot {
+  margin: 0 2px;
+}
+
+/* =========================================
+   INSTAGRAM GRID
+   5 COLUMNS × 2 ROWS
+========================================= */
+
+.aura-instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  gap: 7px;
+
+  width: 100%;
+}
+
+/* =========================================
+   INSTAGRAM POST
+========================================= */
+
+.aura-instagram-post {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.08 / 1;
+
+  overflow: hidden;
+
+  background-color: #ddd3c5;
+  color: #ffffff;
+  text-decoration: none;
+
+  isolation: isolate;
+}
+
+.aura-instagram-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.7s ease;
+}
+
+.aura-instagram-post:hover .aura-instagram-image {
+  transform: scale(1.045);
+}
+
+/* =========================================
+   INSTAGRAM ICON
+========================================= */
+
+.aura-instagram-icon {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+
+  z-index: 3;
+}
+
+/* =========================================
+   CUSTOMER REVIEW OVERLAY
+========================================= */
+
+.aura-instagram-review {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding: 45px 15px 15px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(29, 24, 19, 0) 0%,
+    rgba(29, 24, 19, 0.55) 38%,
+    rgba(29, 24, 19, 0.88) 100%
+  );
+
+  color: #ffffff;
+
+  z-index: 2;
+}
+
+.aura-instagram-review-header {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+/* =========================================
+   CUSTOMER AVATAR
+========================================= */
+
+.aura-instagram-avatar {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  background-color: #d9cbb8;
+}
+
+.aura-instagram-user {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+  min-width: 0;
+}
+
+.aura-instagram-user-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 4px;
+}
+
+.aura-instagram-name {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  color: #ffffff;
+}
+
+.aura-instagram-date {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* =========================================
+   GOLD STARS
+========================================= */
+
+.aura-instagram-stars {
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+
+  color: #e7b95d;
+}
+
+/* =========================================
+   REVIEW TEXT
+========================================= */
+
+.aura-instagram-review-text {
+  margin: 0;
+  padding-left: 43px;
+
+  font-family: inherit;
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 400;
+  line-height: 1.45;
+
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================
+   HOVER — VIEW INSTAGRAM POST
+========================================= */
+
+.aura-instagram-hover {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  background-color: rgba(30, 25, 20, 0.45);
+  color: #ffffff;
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+
+  z-index: 4;
+}
+
+.aura-instagram-hover span {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.aura-instagram-post:hover .aura-instagram-hover,
+.aura-instagram-post:focus-visible .aura-instagram-hover {
+  opacity: 1;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.aura-instagram-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 26px;
+}
+
+/* =========================================
+   EXPLORE ON INSTAGRAM BUTTON
+========================================= */
+
+.aura-instagram-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-width: 260px;
+  min-height: 45px;
+
+  padding: 10px 24px;
+
+  border: 1px solid #66594b;
+  border-radius: 0;
+
+  background-color: transparent;
+  color: #30271e;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.aura-instagram-button:hover {
+  background-color: #30271e;
+  color: #f3eee6;
+}
+
+.aura-instagram-button svg {
+  transition: transform 0.3s ease;
+}
+
+.aura-instagram-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.aura-instagram-hashtag {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+
+  color: #77695a;
+}
+
+.aura-instagram-demo {
+  font-size: 10px;
+  color: #77695a;
+}
+
+.aura-instagram a:focus-visible {
+  outline: 2px solid #ae8248;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .aura-instagram {
+    padding: 50px 0 35px;
+  }
+
+  .aura-instagram-container {
+    padding: 0 20px;
+  }
+
+  .aura-instagram-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .aura-instagram-post {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aura-instagram-review-text {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .aura-instagram {
+    padding: 38px 0 30px;
+  }
+
+  .aura-instagram-container {
+    padding: 0 12px;
+  }
+
+  .aura-instagram-header {
+    margin-bottom: 22px;
+  }
+
+  .aura-instagram-header h2 {
+    font-size: 36px;
+    letter-spacing: -0.8px;
+  }
+
+  .aura-instagram-subtitle {
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  .aura-instagram-subtitle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .aura-instagram-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .aura-instagram-post {
+    aspect-ratio: 4 / 5;
+  }
+
+  .aura-instagram-icon {
+    top: 8px;
+    right: 8px;
+  }
+
+  .aura-instagram-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .aura-instagram-review {
+    padding: 35px 10px 10px;
+    gap: 6px;
+  }
+
+  .aura-instagram-avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .aura-instagram-review-header {
+    gap: 6px;
+  }
+
+  .aura-instagram-name {
+    font-size: 10px;
+  }
+
+  .aura-instagram-date {
+    font-size: 8px;
+  }
+
+  .aura-instagram-stars svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .aura-instagram-review-text {
+    padding-left: 0;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .aura-instagram-footer {
+    margin-top: 22px;
+  }
+
+  .aura-instagram-button {
+    min-width: 230px;
+    min-height: 43px;
+
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-instagram *,
+  .aura-instagram *::before,
+  .aura-instagram *::after {
+    transition: none;
+  }
+}

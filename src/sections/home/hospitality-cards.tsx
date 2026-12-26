@@ -1,70 +1,78 @@
 import "./hospitality-cards.css";
 
+const collections = [
+  {
+    id: "hotel",
+    label: "HOTEL",
+    title: ["Premium collections", "for a higher standard", "of hospitality."],
+    description:
+      "Thoughtfully crafted bedding that combines exceptional comfort, durable quality and a refined guest experience.",
+    image: "/images/hero/hotel-bedding.jpg",
+    alt: "White bedding in a Scandinavian hotel room",
+    href: "/hotel",
+    link: "Explore the hotel collection",
+  },
+  {
+    id: "hytter",
+    label: "HYTTER",
+    title: ["Natural materials", "for comfort in", "nature."],
+    description:
+      "Natural materials, thoughtful details and timeless design bring exceptional comfort to cabins and private retreats.",
+    image: "/images/hero/hytter-bedding.jpg",
+    alt: "White bedding in a Norwegian cabin overlooking a fjord",
+    href: "/hytter",
+    link: "Explore the Hytter collection",
+  },
+] as const;
+
 export default function HospitalityCards() {
   return (
-    <section className="collections-section">
+    <section
+      className="collections-section"
+      aria-label="Hospitality collections"
+    >
       <div className="collections-grid">
-        {/* HOTEL */}
-        <article className="collection-card">
-          <div className="collection-content">
-            <span className="collection-label">HOTEL</span>
+        {collections.map((collection) => (
+          <article
+            key={collection.id}
+            className={`collection-card collection-card--${collection.id}`}
+            aria-labelledby={`collection-title-${collection.id}`}
+          >
+            {/* Background photograph */}
 
-            <h2>
-              Premium collections
-              <br />
-              for a higher standard
-              <br />
-              of hospitality.
-            </h2>
-
-            <p>
-              Thoughtfully crafted bedding that combines exceptional comfort,
-              durable quality and a refined guest experience.
-            </p>
-
-            <a href="/hotel" className="collection-link">
-              Explore the hotel collection <span>→</span>
-            </a>
-          </div>
-
-          <div className="collection-image">
             <img
-              src="/images/hero/hotel-bedding.jpg"
-              alt="aura Hotel collection"
+              className="collection-image"
+              src={collection.image}
+              alt={collection.alt}
+              loading="lazy"
+              decoding="async"
             />
-          </div>
-        </article>
 
-        {/* HYTTER */}
-        <article className="collection-card">
-          <div className="collection-content">
-            <span className="collection-label">HYTTER</span>
+            {/* Gradient */}
 
-            <h2>
-              Natural materials
-              <br />
-              for comfort in
-              <br />
-              nature.
-            </h2>
+            <div className="collection-overlay" aria-hidden="true" />
 
-            <p>
-              Natural materials, thoughtful details and timeless design bring
-              exceptional comfort to cabins and private retreats.
-            </p>
+            {/* Content */}
 
-            <a href="/hytter" className="collection-link">
-              Explore the Hytter collection <span>→</span>
-            </a>
-          </div>
+            <div className="collection-content">
+              <span className="collection-label">{collection.label}</span>
 
-          <div className="collection-image">
-            <img
-              src="/images/hero/hytter-bedding.jpg"
-              alt="aura Hytter collection"
-            />
-          </div>
-        </article>
+              <h2 id={`collection-title-${collection.id}`}>
+                {collection.title.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </h2>
+
+              <p>{collection.description}</p>
+
+              <a href={collection.href} className="collection-link">
+                {collection.link}
+
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

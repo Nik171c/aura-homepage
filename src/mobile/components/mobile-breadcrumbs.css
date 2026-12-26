@@ -1,0 +1,191 @@
+/* =========================================
+   AURA MOBILE BREADCRUMBS
+========================================= */
+
+.mobile-breadcrumbs {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-breadcrumbs {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 0 5%;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    background: #f3eee6;
+
+    border-bottom: 1px solid #ded5c8;
+
+    font-family: "Helvetica Neue", Arial, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    letter-spacing: 0.15px;
+
+    color: #211e19;
+
+    overflow: hidden;
+  }
+
+  /* BACK ARROW */
+
+  .mobile-breadcrumbs-back {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 44px;
+
+    margin-left: -9px;
+
+    color: #211e19;
+
+    text-decoration: none;
+
+    background: transparent;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* LINKS */
+
+  .mobile-breadcrumbs-link {
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    min-height: 44px;
+
+    color: #211e19;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: color 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-breadcrumbs-link:active,
+  .mobile-breadcrumbs-back:active {
+    color: #a17e50;
+  }
+
+  /* SEPARATOR */
+
+  .mobile-breadcrumbs-separator {
+    flex-shrink: 0;
+
+    color: #9e8b73;
+  }
+
+  /* CURRENT PAGE */
+
+  .mobile-breadcrumbs-current {
+    display: block;
+
+    min-width: 0;
+
+    color: #756654;
+
+    font-weight: 400;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 359px) {
+  .mobile-breadcrumbs {
+    gap: 5px;
+
+    padding: 0 4%;
+
+    font-size: 12px;
+  }
+
+  .mobile-breadcrumbs-back {
+    width: 28px;
+  }
+  /* =========================================
+   FIXED MOBILE HEADER OFFSET
+========================================= */
+
+  @media (max-width: 768px) {
+    :root {
+      --mobile-header-height: calc(96px + env(safe-area-inset-top));
+    }
+
+    /* PRODUCT PAGE */
+
+    .aura-product-page {
+      padding-top: var(--mobile-header-height);
+
+      box-sizing: border-box;
+    }
+
+    /* CATALOG PAGE */
+
+    main.bedding-catalog {
+      padding-top: var(--mobile-header-height);
+
+      box-sizing: border-box;
+    }
+
+    /* HIDE DESKTOP BREADCRUMBS */
+
+    .bedding-catalog .catalog-breadcrumb {
+      display: none;
+    }
+
+    /* CATALOG BREADCRUMBS */
+
+    .bedding-catalog .mobile-breadcrumbs {
+      padding-inline: 0;
+    }
+
+    /* PRODUCT GALLERY */
+
+    .aura-product-page .aura-gallery-section {
+      padding-top: 12px;
+    }
+
+    /* CATALOG TITLE */
+
+    .bedding-catalog .catalog-heading {
+      margin-top: 20px;
+
+      padding-top: 0;
+    }
+  }
+}

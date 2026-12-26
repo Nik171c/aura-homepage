@@ -1,4 +1,7 @@
-/* ===== aura HOTEL + HYTTER ===== */
+/* =========================================
+   EXISTING PAGE BASELINE
+========================================= */
+
 html,
 body,
 #root {
@@ -13,179 +16,298 @@ body {
   overflow-x: hidden;
 }
 
-* {
-  box-sizing: border-box;
-}
+/* =========================================
+   AURA — HOTEL + HYTTER
+========================================= */
 
 .collections-section {
   width: 100%;
-  max-width: none;
   margin: 0;
-  padding: 60px 0 83px;
-  background: #f3eee6;
+  padding: 0;
+  background: #21170f;
 }
 
-.collections-grid {
+/* =========================================
+   COLLECTIONS GRID
+========================================= */
+
+.collections-section .collections-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 0;
+
   width: 100%;
-  margin: 0 auto;
-  background: #f3eee6;
+  margin: 0;
 }
 
-.collection-card {
-  display: grid;
-  grid-template-columns: 38% 62%;
+/* =========================================
+   COLLECTION CARD
+========================================= */
+
+.collections-section .collection-card {
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
-  height: 420px;
+  min-width: 0;
+
+  aspect-ratio: 3 / 2;
+
   overflow: hidden;
-  background: #f3eee6;
-  border-radius: 6px;
+  border-radius: 0;
+
+  background: #37291e;
+  color: #f8f3e9;
 }
 
-/* TEXT */
+/* =========================================
+   FULL BACKGROUND IMAGE
+========================================= */
 
-.collection-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 30px 24px;
-  background: #f3eee6;
-}
+.collections-section .collection-image {
+  position: absolute;
+  inset: 0;
 
-.collection-label {
-  font-size: 9px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-  color: #8b7765;
-}
+  z-index: -2;
 
-.collection-content h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(25px, 2vw, 34px);
-  line-height: 1.08;
-  font-weight: 400;
-  margin: 0 0 20px;
-  color: #26231f;
-}
-
-.collection-content p {
-  font-size: 11px;
-  line-height: 1.7;
-  max-width: 260px;
-  color: #5c554e;
-  margin-bottom: 25px;
-}
-
-.collection-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  font-size: 8px;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #26231f;
-  border-bottom: 1px solid #a58b70;
-  padding-bottom: 9px;
-}
-
-/* IMAGE */
-
-.collection-image {
-  width: 100%;
-  height: 420px;
-  overflow: hidden;
-}
-
-.collection-image img {
   display: block;
+
   width: 100%;
   height: 100%;
+  max-width: none;
+
   object-fit: cover;
   object-position: center;
-  transition: transform 0.7s ease;
 }
 
-.collection-card:hover .collection-image img {
-  transform: scale(1.03);
+/* =========================================
+   DARK GRADIENT
+========================================= */
+
+.collections-section .collection-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(20, 13, 8, 0.32) 0%,
+    rgba(20, 13, 8, 0.18) 30%,
+    transparent 62%
+  );
 }
 
-/* TABLET */
+/* =========================================
+   CONTENT — TOP LEFT
+========================================= */
+
+.collections-section .collection-content {
+  position: absolute;
+
+  inset: 0 auto auto 0;
+
+  width: 48%;
+
+  padding: 4.8% 0 0 4.5%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  background: transparent;
+}
+
+/* =========================================
+   HOTEL / HYTTER LABEL
+========================================= */
+
+.collections-section .collection-label {
+  margin: 0 0 clamp(8px, 0.85vw, 17px);
+
+  color: inherit;
+
+  font-size: clamp(9px, 0.75vw, 15px);
+  font-weight: 500;
+
+  letter-spacing: 0.24em;
+  line-height: 1.2;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.collections-section .collection-content h2 {
+  margin: 0 0 clamp(14px, 1.3vw, 26px);
+
+  color: inherit;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(22px, 2.07vw, 48px);
+  font-weight: 400;
+
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.collections-section .collection-content h2 span {
+  display: block;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.collections-section .collection-content p {
+  width: 90%;
+
+  margin: 0 0 clamp(15px, 1.65vw, 30px);
+
+  color: inherit;
+
+  font-size: clamp(10px, 0.75vw, 17px);
+  font-weight: 400;
+
+  line-height: 1.45;
+}
+
+/* =========================================
+   COLLECTION LINK
+========================================= */
+
+.collections-section .collection-link {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 76%;
+
+  padding-bottom: 7px;
+
+  border-bottom: 1px solid rgba(248, 243, 233, 0.8);
+
+  color: inherit;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(8px, 0.61vw, 13px);
+  font-weight: 600;
+
+  line-height: 1.3;
+  letter-spacing: 0.075em;
+
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   LINK ARROW
+========================================= */
+
+.collections-section .collection-link span {
+  flex-shrink: 0;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.4em;
+
+  transition: transform 200ms ease;
+}
+
+.collections-section .collection-link:hover span {
+  transform: translateX(4px);
+}
+
+.collections-section .collection-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 900px) {
-  .collections-section {
-    max-width: 100%;
-    padding: 0 20px 60px;
+  .collections-section .collections-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .collections-grid {
-    grid-template-columns: 1fr;
+  .collections-section .collection-content {
+    width: 57%;
   }
 
-  .collection-card {
-    height: 380px;
+  .collections-section .collection-content h2 {
+    font-size: clamp(26px, 4vw, 46px);
   }
 
-  .collection-image {
-    height: 380px;
+  .collections-section .collection-content p {
+    font-size: clamp(12px, 1.5vw, 16px);
+  }
+
+  .collections-section .collection-label {
+    font-size: 11px;
+  }
+
+  .collections-section .collection-link {
+    font-size: 10px;
   }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
-@media (max-width: 600px) {
-  .collections-section {
-    padding: 0 15px 40px;
+@media (max-width: 480px) {
+  .collections-section .collection-card {
+    aspect-ratio: auto;
+
+    min-height: 410px;
   }
 
-  .collection-card {
-    grid-template-columns: 1fr;
-    height: auto;
+  .collections-section .collection-image {
+    object-position: center;
   }
 
-  .collection-content {
-    padding: 30px 25px;
+  .collections-section .collection-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(20, 13, 8, 0.74),
+      rgba(20, 13, 8, 0.25) 55%,
+      transparent 80%
+    );
   }
 
-  .collection-content h2 {
-    font-size: 30px;
+  .collections-section .collection-content {
+    width: 80%;
+
+    padding: 24px 0 0 20px;
   }
 
-  .collection-image {
-    height: 280px;
-  }
-  html,
-  body,
-  #root {
-    width: 100%;
-    min-height: 100%;
-    margin: 0;
-    padding: 0;
-    background: #f3eee6;
+  .collections-section .collection-content h2 {
+    font-size: 27px;
   }
 
-  body {
-    overflow-x: hidden;
+  .collections-section .collection-link {
+    width: 88%;
   }
+}
 
-  /* HOTEL + HYTTER */
-  .collections-section {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    background: #f3eee6;
-  }
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
-  /* Внутренний контент */
-  .collections-grid {
-    width: 100%;
-    max-width: 1350px;
-    margin: 0 auto;
-    background: #f3eee6;
+@media (prefers-reduced-motion: reduce) {
+  .collections-section .collection-link span {
+    transition: none;
   }
 }

@@ -760,6 +760,18 @@
   text-decoration: none;
   white-space: nowrap;
 }
+/* =====================================
+   SHARED PRODUCT INFORMATION
+===================================== */
+
+.bedding-catalog .product-information--detailed {
+  display: block;
+  padding: 0;
+}
+
+.bedding-catalog .product-information--detailed .recently-viewed-info {
+  padding: 10px 7px 8px;
+}
 
 /* =========================================
    TABLET (601px – 900px)
@@ -802,6 +814,126 @@
   .catalog-help-banner a {
     grid-column: 2;
     justify-self: end;
+  }
+}
+/* =========================================
+   AURA — LARGE CATALOG PRODUCT CARDS
+========================================= */
+
+.aura-catalog-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 950px);
+
+  justify-content: center;
+
+  gap: 32px;
+
+  width: 100%;
+  max-width: 100%;
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.aura-product-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 950px;
+  min-width: 0;
+
+  margin: 0 auto;
+
+  background: transparent;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PRODUCT IMAGE CONTAINER
+========================================= */
+
+.aura-product-image-wrapper {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 1.75 / 1;
+
+  overflow: hidden;
+
+  border-radius: 7px;
+
+  background: #e9e2d8;
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.aura-product-image-wrapper img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  transition: transform 0.5s ease;
+}
+
+.aura-product-image-wrapper:hover img {
+  transform: scale(1.035);
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.aura-product-info {
+  width: 100%;
+
+  padding: 10px 7px 4px;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .aura-catalog-grid {
+    padding: 0 24px;
+
+    gap: 26px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .aura-catalog-grid {
+    padding: 0 15px;
+
+    gap: 22px;
+  }
+
+  .aura-product-image-wrapper {
+    aspect-ratio: 1.75 / 1;
   }
 }
 
@@ -936,5 +1068,173 @@
   .filter-dropdown {
     right: -80px;
     width: 250px;
+  }
+  /* =========================================
+   AURA — PRODUCT IMAGE SIZES
+   SAME RATIO AS RECENTLY VIEWED
+========================================= */
+
+  [data-aura-product-photo] {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    aspect-ratio: 1.75 / 1;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+  }
+
+  /* PRODUCT IMAGE */
+
+  [data-aura-product-photo] > img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: 0;
+    max-height: none;
+
+    object-fit: cover;
+    object-position: center center;
+  }
+  /* =========================================
+   AURA — CATALOG PRODUCT IMAGES
+========================================= */
+
+  [data-aura-product-photo] {
+    position: relative;
+
+    display: block;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    aspect-ratio: 1.75 / 1 !important;
+
+    padding: 0 !important;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+  }
+
+  /* =========================================
+   PRODUCT PHOTOGRAPHY
+========================================= */
+
+  [data-aura-product-photo] img {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+
+    transition: transform 0.5s ease;
+  }
+
+  /* HOVER */
+
+  [data-aura-product-photo]:hover img {
+    transform: scale(1.035);
+  }
+  /* =========================================
+   AURA — UNIFIED PRODUCT GRID
+========================================= */
+
+  .aura-catalog-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 16px;
+    row-gap: 28px;
+
+    width: 100%;
+  }
+
+  /* PRODUCT CARD */
+
+  .aura-catalog-grid > .aura-product-card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+
+    margin: 0;
+
+    box-sizing: border-box;
+  }
+
+  /* PRODUCT IMAGE */
+
+  .aura-product-card [data-aura-product-photo] {
+    position: relative;
+
+    display: block;
+
+    width: 100% !important;
+    height: auto !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    aspect-ratio: 4 / 3 !important;
+
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .aura-product-card [data-aura-product-photo] img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .aura-catalog-grid {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
   }
 }

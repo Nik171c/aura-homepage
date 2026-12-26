@@ -1,149 +1,333 @@
+/* =========================================
+   AURA — OUR BELIEFS
+========================================= */
+
 .aura-beliefs {
+  position: relative;
+
   width: 100%;
-  background: #f4eee5;
-  display: grid;
-  grid-template-columns: 38% 62%;
+  min-height: 650px;
+  height: 75vh;
+
+  display: flex;
   align-items: center;
-  gap: 0;
-  padding: 16px 0 16px 4%;
+
+  isolation: isolate;
   overflow: hidden;
+
+  background-color: #10283b;
+  color: #ffffff;
 }
 
-/* TEXT */
+/* =========================================
+   FULL-WIDTH BACKGROUND
+========================================= */
+
+.aura-beliefs-background {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-image: url("/images/hero/mountains.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  z-index: -2;
+}
+
+/* =========================================
+   CINEMATIC OVERLAY
+========================================= */
+
+.aura-beliefs-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 22, 34, 0.88) 0%,
+      rgba(7, 22, 34, 0.72) 20%,
+      rgba(7, 22, 34, 0.38) 40%,
+      rgba(7, 22, 34, 0.08) 65%,
+      rgba(7, 22, 34, 0) 100%
+    ),
+    linear-gradient(0deg, rgba(7, 22, 34, 0.25) 0%, transparent 45%);
+
+  z-index: -1;
+}
+
+/* =========================================
+   CONTENT CONTAINER
+========================================= */
+
+.aura-beliefs-container {
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 80px 5.7%;
+
+  box-sizing: border-box;
+}
 
 .aura-beliefs-content {
-  padding: 35px 45px 35px 0;
-  max-width: 480px;
+  width: 100%;
+  max-width: 460px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
+
+/* =========================================
+   EYEBROW
+========================================= */
 
 .aura-beliefs-eyebrow {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 20px;
+
+  width: 100%;
+
+  margin-bottom: 24px;
+
+  color: #e5e0d8;
+
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
 }
 
-.aura-beliefs-eyebrow span {
-  font-size: 11px;
-  letter-spacing: 3px;
+.aura-beliefs-eyebrow > span:first-child {
   white-space: nowrap;
-  color: #5a4938;
 }
 
 .aura-beliefs-line {
+  flex: 1;
   height: 1px;
-  width: 100%;
-  background: #cbb79b;
+
+  background: rgba(190, 161, 110, 0.65);
 }
 
-.aura-beliefs-content h2 {
+/* =========================================
+   TITLE
+========================================= */
+
+.aura-beliefs-title {
+  margin: 0 0 24px;
+
+  color: #f8f5ef;
+
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(36px, 3.2vw, 52px);
+  font-size: clamp(42px, 3.5vw, 64px);
   font-weight: 400;
-  line-height: 0.98;
-  color: #34261c;
-  margin: 0 0 22px;
+
+  line-height: 1.04;
+  letter-spacing: -1.5px;
 }
 
-.aura-beliefs-content p {
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.aura-beliefs-description {
+  width: 100%;
+  max-width: 430px;
+
+  color: rgba(255, 255, 255, 0.88);
+
   font-family: inherit;
   font-size: 14px;
-  line-height: 1.55;
-  color: #46382d;
-  margin-bottom: 14px;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
-/* BUTTON */
+.aura-beliefs-description p {
+  margin: 0 0 16px;
+}
+
+.aura-beliefs-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   GOLD CTA BUTTON
+========================================= */
 
 .aura-beliefs-button {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
-  margin-top: 12px;
-  padding: 14px 20px;
-  background: #a77b42;
-  color: #fff;
-  border-radius: 30px;
+
+  gap: 24px;
+
+  min-height: 48px;
+  padding: 0 22px;
+  margin-top: 30px;
+
+  border: 1px solid transparent;
+  border-radius: 100px;
+
+  background-color: #ae8248;
+  color: #ffffff;
+
+  font-family: inherit;
   font-size: 12px;
+  font-weight: 400;
+
   text-decoration: none;
-  transition: all 0.3s ease;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.aura-beliefs-button svg {
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
 }
 
 .aura-beliefs-button:hover {
-  background: #85602f;
-  transform: translateY(-2px);
+  background-color: #98703c;
+  color: #ffffff;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
-.aura-beliefs-arrow {
-  font-size: 18px;
-  line-height: 1;
+.aura-beliefs-button:hover svg {
+  transform: translateX(4px);
 }
 
-/* IMAGE */
-
-.aura-beliefs-image {
-  width: 100%;
-  height: 100%;
-  min-height: 420px;
-  max-height: 600px;
-  overflow: hidden;
-  border-radius: 8px 0 0 8px;
+.aura-beliefs-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
 }
 
-.aura-beliefs-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
+/* =========================================
+   LARGE DESKTOP
+========================================= */
 
-/* TABLET */
-
-@media (max-width: 900px) {
+@media (min-width: 1600px) {
   .aura-beliefs {
-    grid-template-columns: 1fr 1fr;
-    padding-left: 3%;
+    min-height: 720px;
   }
 
   .aura-beliefs-content {
-    padding-right: 25px;
+    max-width: 500px;
   }
 
-  .aura-beliefs-content h2 {
-    font-size: 38px;
-  }
-
-  .aura-beliefs-image {
-    min-height: 350px;
+  .aura-beliefs-description {
+    font-size: 15px;
   }
 }
 
-/* MOBILE */
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .aura-beliefs {
+    min-height: 600px;
+    height: auto;
+  }
+
+  .aura-beliefs-container {
+    padding: 90px 6%;
+  }
+
+  .aura-beliefs-content {
+    max-width: 420px;
+  }
+
+  .aura-beliefs-background {
+    background-position: 60% center;
+  }
+
+  .aura-beliefs-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 22, 34, 0.88) 0%,
+      rgba(7, 22, 34, 0.65) 35%,
+      rgba(7, 22, 34, 0.15) 100%
+    );
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 600px) {
   .aura-beliefs {
-    grid-template-columns: 1fr;
-    padding: 35px 20px;
+    min-height: 680px;
+    height: auto;
+
+    align-items: flex-end;
+  }
+
+  .aura-beliefs-container {
+    padding: 160px 24px 55px;
   }
 
   .aura-beliefs-content {
     max-width: 100%;
-    padding: 0 0 30px;
   }
 
-  .aura-beliefs-content h2 {
-    font-size: 42px;
+  .aura-beliefs-background {
+    background-position: 60% center;
   }
 
-  .aura-beliefs-content p {
-    font-size: 14px;
+  .aura-beliefs-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(7, 22, 34, 0.98) 0%,
+      rgba(7, 22, 34, 0.87) 25%,
+      rgba(7, 22, 34, 0.55) 55%,
+      rgba(7, 22, 34, 0.08) 100%
+    );
   }
 
-  .aura-beliefs-image {
-    height: 320px;
-    min-height: 320px;
-    border-radius: 6px;
+  .aura-beliefs-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 20px;
+  }
+
+  .aura-beliefs-title {
+    font-size: clamp(36px, 9vw, 48px);
+    letter-spacing: -0.8px;
+
+    margin-bottom: 20px;
+  }
+
+  .aura-beliefs-description {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .aura-beliefs-button {
+    min-height: 46px;
+    margin-top: 25px;
+    padding: 0 20px;
+
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-beliefs-button,
+  .aura-beliefs-button svg {
+    transition: none;
   }
 }

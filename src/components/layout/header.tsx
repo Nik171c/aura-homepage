@@ -3,6 +3,9 @@ import { Menu, Search, Globe, ChevronDown } from "lucide-react";
 import "./header.css";
 import MenuOverlay from "./menu-overlay";
 import PrivateEnquiry from "../common/private-enquiry";
+import MobileHeader from "../../mobile/components/mobile-header";
+
+import { useMobile } from "../../mobile/hooks/use-mobile";
 
 type HeaderProps = {
   variant?: "home" | "catalog";
@@ -11,6 +14,11 @@ type HeaderProps = {
 export default function Header({ variant = "home" }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const isMobile = useMobile();
+
+  if (isMobile) {
+    return <MobileHeader />;
+  }
   return (
     <>
       <header

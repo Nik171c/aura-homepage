@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
-import ProductHotspotButton from "../common/product-hotspot-button";
-
+import VirtualTryOn from "../virtual-try-on/virtual-try-on";
 import {
   Plus,
   Minus,
@@ -10,7 +9,10 @@ import {
   Upload,
   Search,
   Sparkles,
+  RectangleHorizontal,
+  Layers,
 } from "lucide-react";
+
 import "./complete-the-look.css";
 
 /* =========================================
@@ -18,8 +20,8 @@ import "./complete-the-look.css";
 ========================================= */
 
 const mainProduct = {
-  id: "bedding-set",
-  name: "Botanical Blue Bedding Set",
+  id: "bed-runner",
+  name: "Bed Runner",
   price: 2490,
   image: "/images/products/bed-1.jpg",
 };
@@ -34,7 +36,7 @@ const extraProducts = [
   {
     id: "pillowcases",
     name: "Pillowcases",
-    price: 590,
+    price: 390,
     image: "/images/products/pillow-1.jpg",
   },
   {
@@ -72,14 +74,23 @@ type CartItem = {
   quantity: number;
 };
 
+/* =========================================
+   EXTRA PRODUCT TYPE
+========================================= */
+
 type ExtraProduct = {
   id: string;
   name: string;
   price: number;
 };
 
+/* =========================================
+   COMPONENT PROPS
+========================================= */
+
 type CompleteTheLookProps = {
   productImage?: string;
+
   onAddExtra: (product: ExtraProduct) => void;
 };
 
@@ -94,6 +105,11 @@ export default function CompleteTheLook({
   const addExtraToOrder = (product: ExtraProduct) => {
     onAddExtra(product);
   };
+
+  /* =========================================
+   EXTRA PRODUCTS
+========================================= */
+
   const [cart, setCart] = useState<CartItem[]>([]);
 
   const [materialOpen, setMaterialOpen] = useState(false);
@@ -107,9 +123,6 @@ export default function CompleteTheLook({
   const [embroideryText, setEmbroideryText] = useState("H.K");
   const [embroideryFile, setEmbroideryFile] = useState<File | null>(null);
 
-  const [roomPhoto, setRoomPhoto] = useState<string | null>(null);
-
-  const roomInputRef = useRef<HTMLInputElement>(null);
   const embroideryInputRef = useRef<HTMLInputElement>(null);
 
   /* =========================================
@@ -175,24 +188,6 @@ export default function CompleteTheLook({
   };
 
   /* =========================================
-     ROOM PHOTO
-  ========================================= */
-
-  const handleRoomPhoto = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) return;
-
-    if (roomPhoto) {
-      URL.revokeObjectURL(roomPhoto);
-    }
-
-    setRoomPhoto(URL.createObjectURL(file));
-  };
-
-  /* =========================================
      RENDER
   ========================================= */
 
@@ -200,8 +195,8 @@ export default function CompleteTheLook({
     <section className="ctl-section">
       {/* SECTION TITLE */}
       <div className="ctl-heading">
-        <h2>The Perfect Partner</h2>
-        <p>Complete your bedroom collection</p>
+        <h2>Perfectly Paired</h2>
+        <p>Thoughtfully selected to complete your bedroom</p>
       </div>
 
       <div className="ctl-layout">
@@ -217,26 +212,61 @@ export default function CompleteTheLook({
               alt={mainProduct.name}
               className="ctl-bedroom-photo"
             />
-            {/* PILLOWCASES HOTSPOT */}
-            <div className="ctl-hotspot ctl-hotspot-pillows">
-              <ProductHotspotButton
-                name="Pillowcases"
-                price="NOK 590"
-                onClick={() =>
-                  addExtraToOrder({
-                    id: "pillowcases",
-                    name: "Pillowcases",
-                    price: 590,
-                  })
-                }
-              />
-            </div>
 
-            {/* BED RUNNER HOTSPOT */}
-            <div className="ctl-hotspot ctl-hotspot-runner">
-              <ProductHotspotButton
-                name="Bed Runner"
-                price="NOK 890"
+            {/* =========================================
+    PILLOWCASE HOTSPOT
+========================================= */}
+
+            {/* =========================================
+    PILLOWCASE HOTSPOT
+========================================= */}
+
+            <div className="ctl-product-tag ctl-tag-pillow">
+              <button
+                type="button"
+                className="ctl-tag-button"
+                aria-label="Add Pillowcase 50 × 70 cm to order"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+
+                  addExtraToOrder({
+                    id: "pillowcase",
+                    name: "Pillowcase",
+                    price: 390,
+                  });
+                }}
+              >
+                <span className="ctl-tag-icon">
+                  <RectangleHorizontal size={26} strokeWidth={1.3} />
+                </span>
+
+                <span className="ctl-tag-info">
+                  <strong>Pillowcase</strong>
+                  <small>50 × 70 cm</small>
+                </span>
+
+                <span className="ctl-tag-divider" />
+
+                <span className="ctl-tag-buy">
+                  BUY NOW
+                  <span aria-hidden="true">›</span>
+                </span>
+              </button>
+
+              <span className="ctl-tag-line" aria-hidden="true" />
+
+              <span className="ctl-tag-dot" aria-hidden="true" />
+            </div>
+            {/* =========================================
+    BED RUNNER HOTSPOT
+========================================= */}
+
+            <div className="ctl-product-tag ctl-tag-runner">
+              <button
+                type="button"
+                className="ctl-tag-button"
+                aria-label="Add Bed Runner 70 × 240 cm to order"
                 onClick={() =>
                   addExtraToOrder({
                     id: "bed-runner",
@@ -244,22 +274,25 @@ export default function CompleteTheLook({
                     price: 890,
                   })
                 }
-              />
-            </div>
+              >
+                <span className="ctl-tag-icon">
+                  <Layers size={26} strokeWidth={1.3} />
+                </span>
 
-            {/* DUVET COVER HOTSPOT */}
-            <div className="ctl-hotspot ctl-hotspot-duvet">
-              <ProductHotspotButton
-                name="Duvet Cover"
-                price="NOK 1,290"
-                onClick={() =>
-                  addExtraToOrder({
-                    id: "duvet",
-                    name: "Duvet Cover",
-                    price: 1290,
-                  })
-                }
-              />
+                <span className="ctl-tag-info">
+                  <strong>Bed Runner</strong>
+                  <small>70 × 240 cm</small>
+                </span>
+
+                <span className="ctl-tag-divider" />
+
+                <span className="ctl-tag-buy">
+                  BUY NOW
+                  <span aria-hidden="true">›</span>
+                </span>
+              </button>
+
+              <span className="ctl-tag-line" aria-hidden="true" />
             </div>
 
             {/* ONLINE TRY-ON */}
@@ -457,70 +490,33 @@ export default function CompleteTheLook({
       )}
 
       {/* =================================
-          ONLINE TRY-ON MODAL
-      ================================= */}
+    AURA DESIGN STUDIO
+================================= */}
 
       {tryOnOpen && (
-        <div className="ctl-modal-overlay" onClick={() => setTryOnOpen(false)}>
-          <div
-            className="ctl-modal ctl-tryon-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="ctl-modal-close"
-              onClick={() => setTryOnOpen(false)}
-            >
-              <X />
-            </button>
+        <VirtualTryOn
+          onClose={() => setTryOnOpen(false)}
+          onAdd={(order) => {
+            const id = `studio-${crypto.randomUUID()}`;
 
-            <span className="ctl-eyebrow">AURA · VIRTUAL EXPERIENCE</span>
+            sessionStorage.setItem(id, JSON.stringify(order));
 
-            <h2>Try in your room</h2>
+            addToCart({
+              id,
 
-            <p>
-              Upload a photo of your hotel room to preview your selected
-              bedding.
-            </p>
+              name: [
+                order.name,
+                order.size,
+                `× ${order.quantity}`,
+                order.embroidery?.design,
+              ]
+                .filter(Boolean)
+                .join(" · "),
 
-            <div className="ctl-room-preview">
-              {roomPhoto ? (
-                <img src={roomPhoto} alt="Uploaded hotel room" />
-              ) : (
-                <div className="ctl-upload-placeholder">
-                  <Upload size={30} />
-
-                  <span>Upload your room photo</span>
-
-                  <small>JPG, PNG or WEBP</small>
-                </div>
-              )}
-            </div>
-
-            <input
-              ref={roomInputRef}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={handleRoomPhoto}
-            />
-
-            <button
-              className="ctl-primary-button"
-              onClick={() => roomInputRef.current?.click()}
-            >
-              <Upload size={17} />
-
-              {roomPhoto ? "Change photo" : "Upload photo"}
-            </button>
-
-            {roomPhoto && (
-              <p className="ctl-coming-soon">
-                Photo uploaded. AI bedding visualisation needs to be connected
-                separately.
-              </p>
-            )}
-          </div>
-        </div>
+              price: order.total,
+            });
+          }}
+        />
       )}
 
       {/* =================================

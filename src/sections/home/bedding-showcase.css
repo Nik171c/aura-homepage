@@ -486,4 +486,15 @@
     opacity: 0.94;
     transition: opacity 0.3s ease;
   }
+  /* =====================================
+   PRODUCT CARD INFORMATION
+===================================== */
+
+  .aura-product-name.aura-product-name--detailed {
+    padding: 0;
+  }
+
+  .aura-product-name--detailed .recently-viewed-info {
+    padding: 10px 7px 8px;
+  }
 }

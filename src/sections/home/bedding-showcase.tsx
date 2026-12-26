@@ -1,5 +1,11 @@
 import { useState } from "react";
 import "./bedding-showcase.css";
+import ProductCardInfo from "../../components/products/product-card-info";
+import MobileBeddingShowcase from "../../mobile/sections/mobile-bedding-showcase";
+
+import { useMobile } from "../../mobile/hooks/use-mobile";
+
+import { getShowcaseProduct } from "../../data/showcase-products";
 
 const categories = [
   {
@@ -62,6 +68,8 @@ const categories = [
 export default function BeddingShowcase() {
   const [activeIndex, setActiveIndex] = useState(2);
 
+  const isMobile = useMobile();
+
   const activeCategory = categories[activeIndex];
 
   const prevSlide = () => {
@@ -71,6 +79,10 @@ export default function BeddingShowcase() {
   const nextSlide = () => {
     setActiveIndex((prev) => (prev === categories.length - 1 ? 0 : prev + 1));
   };
+
+  if (isMobile) {
+    return <MobileBeddingShowcase />;
+  }
 
   return (
     <section className="aura-collection">
@@ -191,6 +203,7 @@ export default function BeddingShowcase() {
 
         <div className="aura-products-grid">
           {activeCategory.products.map((image, index) => {
+            const product = getShowcaseProduct(image);
             const productCard = (
               <>
                 <div className="aura-product-photo">
@@ -200,9 +213,23 @@ export default function BeddingShowcase() {
                   />
                 </div>
 
-                <div className="aura-product-name">
-                  {activeCategory.name} {String(index + 1).padStart(2, "0")}
-                </div>
+                {product ? (
+                  <div className="aura-product-name aura-product-name--detailed">
+                    <ProductCardInfo
+                      name={product.name}
+                      description={product.description}
+                      price={product.price}
+                      rating={product.rating}
+                      reviews={product.reviews}
+                      href={product.href}
+                      showFavorite
+                    />
+                  </div>
+                ) : (
+                  <div className="aura-product-name">
+                    {activeCategory.name} {String(index + 1).padStart(2, "0")}
+                  </div>
+                )}
               </>
             );
 

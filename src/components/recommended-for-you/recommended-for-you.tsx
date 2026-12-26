@@ -1,122 +1,131 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
+
 import "./recommended-for-you.css";
 
-type Product = {
-  id: number;
-  name: string;
-  description: string;
-  price: string;
-  rating: number;
-  reviews: number;
-  image: string;
-};
+import { beddingProducts as products } from "../../data/bedding-products";
 
-const products: Product[] = [
-  {
-    id: 1,
-    name: "SOVA Serenity",
-    description: "Duvet cover set, 100% cotton satin",
-    price: "2.695,-",
-    rating: 4,
-    reviews: 437,
-    image: "/images/products/set-1.jpg",
-  },
-  {
-    id: 2,
-    name: "SOVA Classic White",
-    description: "Duvet cover set, 100% premium cotton",
-    price: "1.995,-",
-    rating: 4,
-    reviews: 51,
-    image: "/images/products/set-2.jpg",
-  },
-  {
-    id: 3,
-    name: "SOVA Nordlys",
-    description: "Duvet cover set, cotton percale",
-    price: "2.495,-",
-    rating: 4,
-    reviews: 602,
-    image: "/images/products/set-3.jpg",
-  },
-  {
-    id: 4,
-    name: "SOVA Autumn",
-    description: "Duvet cover set, 100% cotton satin",
-    price: "2.295,-",
-    rating: 4,
-    reviews: 204,
-    image: "/images/products/set-4.jpg",
-  },
-  {
-    id: 5,
-    name: "SOVA Linen",
-    description: "Duvet cover set, linen blend",
-    price: "3.495,-",
-    rating: 4,
-    reviews: 178,
-    image: "/images/products/bedding-set.jpg",
-  },
-];
+/* =========================================
+   RECOMMENDED FOR YOU
+========================================= */
 
 export default function RecommendedForYou() {
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const [favorites, setFavorites] = useState<number[]>([]);
+
   const [activeSlide, setActiveSlide] = useState(0);
+
   const [maxSlides, setMaxSlides] = useState(1);
+
+  /* =========================================
+     UPDATE CAROUSEL
+  ========================================= */
 
   const updateCarousel = () => {
     const element = carouselRef.current;
+
     if (!element) return;
+
+    const card = element.querySelector<HTMLElement>(".recommended-card");
+
+    if (!card) return;
+
+    const gap = parseFloat(window.getComputedStyle(element).columnGap) || 0;
+
+    const cardWidth = card.getBoundingClientRect().width;
+
+    const step = cardWidth + gap;
 
     const maxScroll = element.scrollWidth - element.clientWidth;
 
-    if (maxScroll <= 0) {
+    if (maxScroll <= 2 || step <= 0) {
       setActiveSlide(0);
       setMaxSlides(1);
+
       return;
     }
 
-    const cardWidth =
-      element.querySelector(".recommended-card")?.getBoundingClientRect()
-        .width || 1;
+    const total = Math.ceil((maxScroll - 2) / step) + 1;
 
-    const step = cardWidth + 8;
-    const total = Math.max(1, Math.ceil(maxScroll / step) + 1);
+    const isLastSlide = element.scrollLeft >= maxScroll - 2;
+
+    const current = isLastSlide
+      ? total - 1
+      : Math.round(element.scrollLeft / step);
 
     setMaxSlides(total);
 
-    const current = Math.round(element.scrollLeft / step);
-    setActiveSlide(Math.min(current, total - 1));
+    setActiveSlide(Math.max(0, Math.min(current, total - 1)));
   };
 
+  /* =========================================
+     INITIALIZE CAROUSEL
+  ========================================= */
+
   useEffect(() => {
+    const element = carouselRef.current;
+
+    if (!element) return;
+
     updateCarousel();
 
-    window.addEventListener("resize", updateCarousel);
+    const observer = new ResizeObserver(updateCarousel);
+
+    observer.observe(element);
+
+    const firstCard = element.querySelector<HTMLElement>(".recommended-card");
+
+    if (firstCard) {
+      observer.observe(firstCard);
+    }
 
     return () => {
-      window.removeEventListener("resize", updateCarousel);
+      observer.disconnect();
     };
   }, []);
 
-  const scrollCarousel = (direction: number) => {
+  /* =========================================
+     GO TO SELECTED SLIDE
+  ========================================= */
+
+  const goToSlide = (index: number) => {
     const element = carouselRef.current;
+
     if (!element) return;
 
-    const card = element.querySelector(".recommended-card");
+    const card = element.querySelector<HTMLElement>(".recommended-card");
+
     if (!card) return;
 
-    const gap = 8;
-    const step = card.getBoundingClientRect().width + gap;
+    const gap = parseFloat(window.getComputedStyle(element).columnGap) || 0;
 
-    element.scrollBy({
-      left: direction * step,
+    const cardWidth = card.getBoundingClientRect().width;
+
+    const step = cardWidth + gap;
+
+    const maxScroll = Math.max(0, element.scrollWidth - element.clientWidth);
+
+    const targetIndex = Math.max(0, Math.min(index, maxSlides - 1));
+
+    element.scrollTo({
+      left: Math.min(targetIndex * step, maxScroll),
+
       behavior: "smooth",
     });
   };
+
+  /* =========================================
+     PREVIOUS / NEXT PRODUCT
+  ========================================= */
+
+  const scrollCarousel = (direction: number) => {
+    goToSlide(activeSlide + direction);
+  };
+
+  /* =========================================
+     FAVORITES
+  ========================================= */
 
   const toggleFavorite = (id: number) => {
     setFavorites((current) =>
@@ -126,36 +135,38 @@ export default function RecommendedForYou() {
     );
   };
 
-  const goToSlide = (index: number) => {
-    const element = carouselRef.current;
-    if (!element) return;
-
-    const card = element.querySelector(".recommended-card");
-    if (!card) return;
-
-    const step = card.getBoundingClientRect().width + 8;
-
-    element.scrollTo({
-      left: step * index,
-      behavior: "smooth",
-    });
-  };
+  /* =========================================
+     RENDER
+  ========================================= */
 
   return (
     <section className="recommended-section">
+      {/* HEADER */}
+
       <div className="recommended-header">
         <h2>Recommended for you</h2>
       </div>
 
+      {/* =====================================
+          CAROUSEL
+      ===================================== */}
+
       <div className="recommended-carousel-wrapper">
+        {/* LEFT ARROW */}
+
         <button
+          type="button"
           className="recommended-arrow recommended-arrow-left"
           onClick={() => scrollCarousel(-1)}
+          disabled={activeSlide === 0}
           aria-label="Previous products"
-          type="button"
         >
-          <ChevronLeft size={22} />
+          <ChevronLeft size={22} strokeWidth={1.5} />
         </button>
+
+        {/* ===================================
+            PRODUCTS TRACK
+        =================================== */}
 
         <div
           className="recommended-track"
@@ -164,6 +175,8 @@ export default function RecommendedForYou() {
         >
           {products.map((product) => (
             <article className="recommended-card" key={product.id}>
+              {/* PRODUCT IMAGE */}
+
               <a
                 className="recommended-image-link"
                 href={`/products/${product.id}`}
@@ -177,7 +190,13 @@ export default function RecommendedForYou() {
                 />
               </a>
 
+              {/* =================================
+                  PRODUCT INFORMATION
+              ================================= */}
+
               <div className="recommended-info">
+                {/* PRODUCT NAME */}
+
                 <a
                   href={`/products/${product.id}`}
                   className="recommended-product-name"
@@ -185,20 +204,33 @@ export default function RecommendedForYou() {
                   {product.name}
                 </a>
 
+                {/* DESCRIPTION */}
+
                 <p className="recommended-description">{product.description}</p>
+
+                {/* PRICE */}
 
                 <div className="recommended-price">
                   <strong>{product.price}</strong>
+
                   <span>NOK</span>
                 </div>
 
+                {/* ===============================
+                    RATING + REVIEWS + FAVORITE
+                =============================== */}
+
                 <div className="recommended-bottom">
                   <div className="recommended-rating">
+                    {/* STARS */}
+
                     <div
                       className="recommended-stars"
                       aria-label={`${product.rating} out of 5 stars`}
                     >
-                      {Array.from({ length: 5 }).map((_, index) => (
+                      {Array.from({
+                        length: 5,
+                      }).map((_, index) => (
                         <span
                           key={index}
                           className={
@@ -212,6 +244,8 @@ export default function RecommendedForYou() {
                       ))}
                     </div>
 
+                    {/* REVIEWS */}
+
                     <a
                       href={`/products/${product.id}#reviews`}
                       className="recommended-reviews"
@@ -220,17 +254,24 @@ export default function RecommendedForYou() {
                     </a>
                   </div>
 
+                  {/* FAVORITE BUTTON */}
+
                   <button
                     type="button"
                     className={`recommended-favorite ${
                       favorites.includes(product.id) ? "is-favorite" : ""
                     }`}
                     onClick={() => toggleFavorite(product.id)}
-                    aria-label={`Add ${product.name} to favorites`}
+                    aria-label={
+                      favorites.includes(product.id)
+                        ? `Remove ${product.name} from favorites`
+                        : `Add ${product.name} to favorites`
+                    }
                     aria-pressed={favorites.includes(product.id)}
                   >
                     <Heart
                       size={21}
+                      strokeWidth={1.5}
                       fill={
                         favorites.includes(product.id) ? "currentColor" : "none"
                       }
@@ -242,30 +283,41 @@ export default function RecommendedForYou() {
           ))}
         </div>
 
+        {/* RIGHT ARROW */}
+
         <button
+          type="button"
           className="recommended-arrow recommended-arrow-right"
           onClick={() => scrollCarousel(1)}
+          disabled={activeSlide >= maxSlides - 1}
           aria-label="Next products"
-          type="button"
         >
-          <ChevronRight size={22} />
+          <ChevronRight size={22} strokeWidth={1.5} />
         </button>
       </div>
 
-      <div className="recommended-pagination">
-        {Array.from({ length: maxSlides }).map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            className={`recommended-pagination-line ${
-              activeSlide === index ? "active" : ""
-            }`}
-            onClick={() => goToSlide(index)}
-            aria-label={`Go to slide ${index + 1}`}
-            aria-current={activeSlide === index ? "true" : undefined}
-          />
-        ))}
-      </div>
+      {/* =====================================
+          BOTTOM PAGINATION
+      ===================================== */}
+
+      {maxSlides > 1 && (
+        <div className="recommended-pagination">
+          {Array.from({
+            length: maxSlides,
+          }).map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={`recommended-pagination-line ${
+                activeSlide === index ? "active" : ""
+              }`}
+              onClick={() => goToSlide(index)}
+              aria-label={`Go to slide ${index + 1}`}
+              aria-current={activeSlide === index ? "true" : undefined}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -1,0 +1,1116 @@
+/* =========================================
+   AURA DESIGN STUDIO
+========================================= */
+
+dialog.aura-studio {
+  position: fixed;
+  inset: 0;
+
+  width: min(1280px, 94vw);
+  max-width: none;
+  max-height: 94dvh;
+
+  margin: auto;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: #faf5ec;
+  color: #35251d;
+
+  overflow-y: auto;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25);
+}
+
+.aura-studio::backdrop {
+  background: rgba(24, 20, 16, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.aura-studio *,
+.aura-studio *::before,
+.aura-studio *::after {
+  box-sizing: border-box;
+}
+
+.aura-studio button {
+  font-family: inherit;
+  color: inherit;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.aura-studio button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.aura-studio button:focus-visible {
+  outline: 2px solid #ac8346;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.studio-header {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  padding: 20px 32px;
+
+  background: #faf5ec;
+
+  border-bottom: 1px solid #ded5c8;
+}
+
+.studio-logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+
+  letter-spacing: 10px;
+
+  color: #35251d;
+}
+
+.studio-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+}
+
+.aura-studio .studio-navigation button {
+  position: relative;
+
+  padding: 10px 0;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+
+  white-space: nowrap;
+}
+
+.studio-navigation button::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: #ad8545;
+
+  transform: scaleX(0);
+
+  transition: transform 0.3s ease;
+}
+
+.studio-navigation button.active::after {
+  transform: scaleX(1);
+}
+
+.studio-navigation button.active {
+  font-weight: 600;
+}
+
+.studio-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  justify-self: end;
+
+  width: 36px;
+  height: 36px;
+
+  transition: transform 0.3s ease;
+}
+
+.studio-close:hover {
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: 62% 38%;
+
+  min-height: 540px;
+
+  animation: studioFadeIn 0.35s ease;
+}
+
+@keyframes studioFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LEFT IMAGE
+========================================= */
+
+.studio-visual {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+
+  overflow: hidden;
+
+  background: #e6ded2;
+
+  container-type: inline-size;
+}
+
+.studio-scene,
+.studio-uploaded-photo,
+.studio-before-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.studio-uploaded-photo {
+  object-fit: contain;
+}
+
+/* =========================================
+   DEMO ROOM IMAGES
+========================================= */
+
+.studio-scene,
+.studio-swatch {
+  background-image: url("/images/studio/room.png");
+
+  background-repeat: no-repeat;
+  background-size: 158% 354%;
+
+  background-position: 1% 53.8%;
+}
+
+.studio-fabric-1 {
+  background-position: 1% 6.4%;
+}
+
+.studio-fabric-2 {
+  background-position: 1% 6.4%;
+
+  filter: grayscale(0.65) brightness(1.25);
+}
+
+/* =========================================
+   RIGHT SETTINGS PANEL
+========================================= */
+
+.studio-settings {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 20px;
+
+  min-width: 0;
+
+  padding: 36px;
+
+  background: #faf5ec;
+}
+
+.studio-settings h2 {
+  margin: 0;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 400;
+
+  line-height: 1.08;
+  letter-spacing: -0.8px;
+
+  color: #35251d;
+}
+
+.studio-settings p {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.55;
+
+  color: #625448;
+}
+
+.studio-settings strong {
+  font-weight: 500;
+}
+
+.studio-settings small {
+  font-size: 11px;
+  line-height: 1.5;
+
+  color: #796b5b;
+}
+
+/* =========================================
+   GOLD PRIMARY BUTTON
+========================================= */
+
+.aura-studio .studio-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 50px;
+
+  padding: 14px 20px;
+
+  background: #aa8244;
+  color: #ffffff;
+
+  border: 1px solid #aa8244;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+
+  transition: background 0.3s ease;
+}
+
+.aura-studio .studio-primary:hover:not(:disabled) {
+  background: #8f6936;
+}
+
+/* =========================================
+   OUTLINE BUTTON
+========================================= */
+
+.aura-studio .studio-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 20px;
+
+  border: 1px solid #654f3d;
+
+  background: transparent;
+  color: #35251d;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  letter-spacing: 1.3px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.aura-studio .studio-outline:hover {
+  background: #35251d;
+  color: #ffffff;
+}
+
+/* =========================================
+   UPLOAD PHOTO
+========================================= */
+
+.aura-studio .studio-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  width: 100%;
+  min-height: 190px;
+
+  padding: 30px 15px;
+
+  border: 1px dashed #9b8a76;
+  border-radius: 8px;
+
+  background: transparent;
+
+  text-align: center;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.aura-studio .studio-upload:hover {
+  background: #f0e8dc;
+  border-color: #ac8246;
+}
+
+.studio-upload strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.studio-upload > span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   COLLECTIONS
+========================================= */
+
+.studio-collections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.aura-studio .studio-collection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding: 0;
+
+  font-size: 12px;
+}
+
+.studio-swatch {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  border-radius: 5px;
+
+  background-size: 1100% 1650%;
+  background-position: 74% 49%;
+}
+
+.studio-swatch.studio-fabric-1 {
+  background-position: 86% 49%;
+}
+
+.studio-swatch.studio-fabric-2 {
+  background-position: 98% 49%;
+
+  filter: none;
+}
+
+.studio-collection.selected .studio-swatch {
+  outline: 2px solid #ad8545;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   INPUTS AND SELECTS
+========================================= */
+
+.studio-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  font-size: 14px;
+}
+
+.studio-field input,
+.studio-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #cfc1ae;
+  border-radius: 3px;
+
+  background: #fffaf3;
+
+  color: #35251d;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.studio-field input:focus,
+.studio-field select:focus {
+  outline: 1px solid #ac8246;
+}
+
+.studio-two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+/* =========================================
+   PERSONAL EMBROIDERY SWITCH
+========================================= */
+
+.studio-embroidery-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid #dfd5c7;
+}
+
+.aura-studio .studio-switch-row {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 0;
+
+  font-size: 14px;
+
+  text-align: left;
+}
+
+.studio-switch-row strong {
+  font-weight: 600;
+}
+
+.studio-switch {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 40px;
+  height: 23px;
+
+  margin-left: auto;
+  padding: 3px;
+
+  border-radius: 100px;
+
+  background: #aaa39a;
+
+  transition: background 0.3s ease;
+}
+
+.studio-switch > span {
+  display: block;
+
+  width: 17px;
+  height: 17px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+
+  transition: transform 0.3s ease;
+}
+
+.studio-switch.enabled {
+  background: #ad8545;
+}
+
+.studio-switch.enabled > span {
+  transform: translateX(17px);
+}
+
+.studio-embroidery-section p {
+  font-size: 13px;
+}
+
+/* =========================================
+   MAKE IT YOURS — EMBROIDERY
+========================================= */
+
+.studio-designs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.aura-studio .studio-design {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 85px;
+
+  padding: 8px 3px;
+
+  border: 1px solid #d7ccbc;
+  border-radius: 5px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.aura-studio .studio-design.selected {
+  background: #f4ead9;
+  border: 2px solid #ad8545;
+}
+
+.aura-studio .studio-design:hover {
+  border-color: #ad8545;
+}
+
+.studio-design-symbol {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.studio-design-1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+}
+
+.studio-design-2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+/* =========================================
+   THREAD COLOURS
+========================================= */
+
+.studio-thread {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.studio-colours {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.aura-studio .studio-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding: 0;
+}
+
+.studio-colour > span {
+  display: block;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(75, 54, 32, 0.15);
+  border-radius: 50%;
+}
+
+.studio-colour.selected > span {
+  outline: 2px solid #ad8545;
+  outline-offset: 3px;
+}
+
+.studio-colour small {
+  font-size: 10px;
+}
+
+/* =========================================
+   PILLOW PREVIEW
+========================================= */
+
+.studio-pillow {
+  position: absolute;
+  inset: 10% 8%;
+
+  display: grid;
+
+  padding: 8%;
+
+  background:
+    linear-gradient(
+      165deg,
+      rgba(255, 248, 235, 0.65),
+      transparent 45%,
+      rgba(112, 88, 66, 0.14)
+    ),
+    url("/images/studio/stitch.png");
+
+  background-size:
+    cover,
+    380% 1030%;
+  background-position:
+    center,
+    1% 7%;
+
+  border: 4px double #556e88;
+  border-radius: 9% 8% 10% 7%;
+
+  box-shadow:
+    inset 0 -15px 40px rgba(84, 52, 29, 0.3),
+    0 12px 20px rgba(73, 51, 29, 0.25);
+
+  container-type: inline-size;
+}
+
+/* EMBROIDERY POSITION */
+
+.studio-placement-0 {
+  place-items: start;
+}
+
+.studio-placement-1 {
+  place-items: start end;
+}
+
+.studio-placement-2 {
+  place-items: center;
+}
+
+.studio-placement-3 {
+  place-items: end start;
+}
+
+.studio-placement-4 {
+  place-items: end;
+}
+
+/* MONOGRAM */
+
+.studio-monogram {
+  display: inline-block;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+
+  line-height: 1;
+
+  text-shadow:
+    1px 1px 1px rgba(64, 39, 14, 0.8),
+    -1px -1px rgba(255, 255, 255, 0.7);
+
+  transition:
+    color 0.3s ease,
+    font-size 0.3s ease;
+}
+
+.studio-monogram img {
+  display: block;
+
+  width: 3em;
+  max-height: 2em;
+
+  object-fit: contain;
+}
+
+.studio-detail {
+  inset: auto 4% 5% auto;
+
+  width: 35%;
+  aspect-ratio: 1.5;
+
+  padding: 3%;
+
+  pointer-events: none;
+
+  z-index: 3;
+}
+
+/* =========================================
+   BEFORE AND AFTER
+========================================= */
+
+.studio-before-image {
+  z-index: 1;
+}
+
+.studio-comparison-line {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 2px;
+
+  background: #ffffff;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.studio-comparison-line > span {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #fffaf3;
+  color: #35251d;
+
+  font-size: 22px;
+
+  white-space: nowrap;
+}
+
+.studio-comparison-input {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  opacity: 0;
+
+  cursor: ew-resize;
+
+  z-index: 4;
+}
+
+.studio-before-label,
+.studio-after-label {
+  position: absolute;
+
+  top: 20px;
+
+  padding: 9px 18px;
+
+  background: #fffaf3;
+  color: #35251d;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.studio-before-label {
+  left: 20px;
+}
+
+.studio-after-label {
+  right: 20px;
+}
+
+/* =========================================
+   ORDER
+========================================= */
+
+.studio-order-product {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #ded5c8;
+}
+
+.studio-order-product .studio-swatch,
+.studio-mini-monogram {
+  width: 75px;
+  height: 75px;
+
+  flex-shrink: 0;
+}
+
+.studio-mini-monogram {
+  display: grid;
+  place-items: center;
+
+  background: #e7dcc9;
+
+  border-radius: 4px;
+
+  container-type: inline-size;
+}
+
+.studio-mini-monogram .studio-monogram {
+  font-size: 22px !important;
+}
+
+.studio-order-product > strong {
+  margin-left: auto;
+
+  white-space: nowrap;
+}
+
+.studio-order-product p {
+  margin: 4px 0;
+
+  font-size: 12px;
+}
+
+.studio-price-row,
+.studio-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.studio-quantity {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 5px 10px;
+
+  border: 1px solid #bcae9b;
+}
+
+.aura-studio .studio-quantity button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+}
+
+.studio-total {
+  padding-top: 20px;
+
+  border-top: 1px solid #ded5c8;
+
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.studio-total strong {
+  font-size: 27px;
+}
+
+/* =========================================
+   OTHER BUTTONS
+========================================= */
+
+.aura-studio .studio-back,
+.aura-studio .studio-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 4px;
+
+  font-size: 13px;
+  color: #796044;
+}
+
+.aura-studio .studio-back:hover,
+.aura-studio .studio-text-button:hover {
+  text-decoration: underline;
+}
+
+.studio-error {
+  color: #aa3737 !important;
+}
+
+.studio-disclaimer {
+  text-align: center;
+  font-size: 11px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .studio-layout {
+    grid-template-columns: 55% 45%;
+  }
+
+  .studio-settings {
+    padding: 25px;
+    gap: 16px;
+  }
+
+  .studio-navigation {
+    gap: 18px;
+  }
+
+  .studio-colour > span {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 780px) {
+  dialog.aura-studio {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+  }
+
+  .studio-header {
+    grid-template-columns: 1fr auto;
+
+    padding: 14px 18px;
+  }
+
+  .studio-logo {
+    font-size: 25px;
+    letter-spacing: 7px;
+  }
+
+  .studio-navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-content: space-between;
+
+    gap: 5px;
+
+    margin-top: 10px;
+  }
+
+  .aura-studio .studio-navigation button {
+    font-size: 12px;
+  }
+
+  .studio-close {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .studio-layout {
+    display: block;
+    min-height: auto;
+  }
+
+  .studio-visual {
+    width: 100%;
+    min-height: 0;
+
+    aspect-ratio: 1.45;
+  }
+
+  .studio-settings {
+    padding: 24px 20px;
+    gap: 18px;
+  }
+
+  .studio-settings h2 {
+    font-size: 34px;
+  }
+
+  .studio-upload {
+    min-height: 150px;
+  }
+
+  .studio-colours {
+    gap: 5px;
+  }
+
+  .studio-colour small {
+    font-size: 9px;
+  }
+
+  .studio-designs {
+    gap: 6px;
+  }
+
+  .aura-studio .studio-design {
+    min-height: 72px;
+  }
+
+  .studio-total {
+    font-size: 20px;
+  }
+
+  .studio-total strong {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-studio *,
+  .aura-studio *::before,
+  .aura-studio *::after {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,294 @@
+/* =========================================
+   AURA MOBILE HEADER
+========================================= */
+
+.am-header {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: calc(96px + env(safe-area-inset-top));
+
+  display: grid;
+
+  grid-template-columns:
+    44px
+    44px
+    1fr
+    44px
+    44px;
+
+  align-items: center;
+  justify-items: center;
+
+  gap: clamp(0px, calc(12vw - 38px), 15px);
+
+  padding: calc(10px + env(safe-area-inset-top)) 2.6vw 0;
+
+  box-sizing: border-box;
+
+  color: #ffffff;
+
+  background-color: #193959;
+
+  background-image:
+    linear-gradient(rgba(12, 41, 67, 0.22), rgba(12, 41, 67, 0.3)),
+    url("/images/mobile/aura-sky.webp");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  z-index: 10002;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.am-header-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition: opacity 0.25s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.am-header-button svg {
+  flex-shrink: 0;
+}
+
+.am-header-button:active {
+  opacity: 0.6;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.am-header-logo {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  color: #ffffff;
+
+  text-align: center;
+  text-decoration: none;
+
+  transform: translateY(-3px);
+}
+
+.am-logo-title {
+  position: relative;
+
+  display: block;
+
+  font-family: "Times New Roman", serif;
+
+  font-size: clamp(26px, 8.3vw, 37px);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: -1px;
+
+  white-space: nowrap;
+}
+
+.am-logo-title sup {
+  position: absolute;
+
+  top: 0;
+  left: 100%;
+
+  margin-left: 2px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: 0;
+}
+
+.am-logo-subtitle {
+  display: block;
+
+  margin-top: 4px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(6px, 1.63vw, 8px);
+
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  letter-spacing: clamp(0.5px, calc(1vw - 2px), 2px);
+
+  white-space: nowrap;
+
+  text-transform: uppercase;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   LANGUAGE
+========================================= */
+
+.am-language {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 13px;
+
+  font-weight: 400;
+
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   SEARCH / LANGUAGE / SHOPPING BAG
+========================================= */
+
+.am-dialog {
+  position: fixed;
+
+  width: min(90vw, 410px);
+
+  max-height: 80svh;
+
+  margin: auto;
+
+  padding: 24px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #f3eee6;
+
+  color: #211e19;
+
+  overflow-y: auto;
+}
+
+.am-dialog::backdrop {
+  background: rgba(8, 28, 50, 0.65);
+}
+
+.am-dialog h2 {
+  margin: 0 0 20px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 30px;
+
+  font-weight: 400;
+}
+
+.am-dialog-close {
+  float: right;
+}
+
+.am-dialog button,
+.am-dialog a {
+  display: flex;
+
+  align-items: center;
+
+  min-height: 44px;
+
+  padding: 10px 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #211e19;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.am-dialog input {
+  width: 100%;
+
+  min-height: 46px;
+
+  margin-bottom: 16px;
+
+  padding: 10px 0;
+
+  border: none;
+
+  border-bottom: 1px solid #b8aa94;
+
+  background: transparent;
+
+  color: #211e19;
+
+  font-size: 16px;
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 359px) {
+  .am-header {
+    padding-inline: 1vw;
+
+    gap: 0;
+  }
+
+  .am-logo-subtitle {
+    letter-spacing: 0.3px;
+  }
+
+  .am-language {
+    font-size: 12px;
+    gap: 2px;
+  }
+}
