@@ -1,0 +1,450 @@
+/* =========================================
+   AURA MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+  /* BLOCK BACKGROUND SCROLL */
+
+  html:has(#aura-mobile-menu),
+  body:has(#aura-mobile-menu) {
+    overflow: hidden;
+  }
+
+  body:has(.amm .enquiry-overlay) .am-header {
+    visibility: hidden;
+  }
+
+  #aura-beliefs-title {
+    scroll-margin-top: 130px;
+  }
+
+  /* =========================================
+     MAIN MENU CONTAINER
+  ========================================= */
+
+  .amm {
+    position: fixed;
+
+    top: calc(96px + env(safe-area-inset-top));
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 8px 4% max(20px, env(safe-area-inset-bottom));
+
+    background: #faf7f3;
+
+    color: #211d19;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+
+    z-index: 10001;
+
+    animation: ammOpen 0.3s ease;
+  }
+
+  /* =========================================
+     MENU BUTTONS AND LINKS
+  ========================================= */
+
+  .amm :is(.amm-row, .amm-link, .amm-items > *, .amm-preview button) {
+    display: flex;
+
+    width: 100%;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    background: none;
+
+    border: none;
+
+    text-align: left;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* =========================================
+     CATEGORY SEPARATORS
+  ========================================= */
+
+  .amm .amm-group,
+  .amm a.amm-link {
+    border-bottom: 1px solid #d8cfc4;
+  }
+
+  /* =========================================
+     NEW ARRIVALS AND ABOUT AURA
+  ========================================= */
+
+  .amm .amm-link {
+    min-height: 58px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(21px, 5.6vw, 26px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    color: #211d19;
+  }
+
+  /* =========================================
+     MAIN CATEGORY
+  ========================================= */
+
+  .amm button.amm-row {
+    display: grid;
+
+    grid-template-columns:
+      54px
+      1fr
+      20px;
+
+    align-items: center;
+
+    justify-items: start;
+
+    gap: 12px;
+
+    min-height: 58px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(21px, 5.6vw, 26px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    color: #211d19;
+
+    transition:
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  /* =========================================
+     GOLD CATEGORY ICONS
+  ========================================= */
+
+  .amm button.amm-row img {
+    display: block;
+
+    width: 52px;
+    height: 48px;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    mix-blend-mode: multiply;
+
+    transform: scale(1.18);
+
+    pointer-events: none;
+  }
+
+  /* =========================================
+     ACTIVE CATEGORY
+  ========================================= */
+
+  .amm button.amm-row[aria-expanded="true"] {
+    margin-top: 10px;
+
+    min-height: 54px;
+
+    background: #f1e9dc;
+
+    box-shadow: inset 3px 0 #b18a40;
+  }
+
+  /* =========================================
+     PLUS / MINUS / ARROWS
+  ========================================= */
+
+  .amm :is(.amm-link, .amm-row, .amm-items) svg {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.35;
+
+    color: #211d19;
+  }
+
+  /* =========================================
+     SUBMENU
+  ========================================= */
+
+  .amm-items {
+    padding: 6px 8px 12px 22px;
+
+    box-sizing: border-box;
+
+    animation: ammSubmenu 0.25s ease;
+  }
+
+  .amm-items[hidden] {
+    display: none;
+  }
+
+  .amm .amm-items > * {
+    min-height: 36px;
+
+    padding: 0 6px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    letter-spacing: 1.3px;
+
+    text-transform: uppercase;
+
+    color: #292521;
+  }
+
+  .amm .amm-items > :is(a, button):not(:first-child) {
+    border-top: 1px solid #ded6cc;
+  }
+
+  .amm .amm-items svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .amm .amm-items a:active,
+  .amm .amm-items button:active {
+    color: #a17b3f;
+
+    background: #f3ede4;
+  }
+
+  /* =========================================
+     PRIVATE ENQUIRY BUTTON
+  ========================================= */
+
+  .amm > .private-enquiry-button {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 28px;
+
+    width: 100%;
+
+    min-height: 50px;
+
+    margin: 21px 0 0;
+
+    padding: 0;
+
+    background: linear-gradient(105deg, #d6b274, #e5c78b);
+
+    border: none;
+
+    border-radius: 0;
+
+    color: #211b13;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    letter-spacing: 1.4px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: opacity 0.25s ease;
+  }
+
+  .amm > .private-enquiry-button::after {
+    content: "→";
+
+    font-size: 23px;
+
+    font-weight: 400;
+
+    line-height: 1;
+  }
+
+  .amm > .private-enquiry-button:active {
+    opacity: 0.8;
+  }
+
+  /* =========================================
+     CATEGORY PREVIEW
+  ========================================= */
+
+  .amm-preview button {
+    min-height: 44px;
+
+    font-size: 14px;
+  }
+
+  .amm-preview h2 {
+    margin: 16px 0;
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    font-weight: 400;
+  }
+
+  .amm-preview img {
+    display: block;
+
+    width: 100%;
+
+    max-height: 40dvh;
+
+    object-fit: cover;
+  }
+
+  .amm-preview p {
+    margin: 18px 0;
+
+    line-height: 1.5;
+  }
+
+  /* =========================================
+     PRIVATE ENQUIRY MODAL
+  ========================================= */
+
+  .amm:has(.enquiry-overlay) {
+    overflow: hidden;
+  }
+
+  .amm .enquiry-modal {
+    max-height: 94dvh;
+
+    overflow: auto;
+  }
+
+  /* =========================================
+     OPEN MENU ANIMATION
+  ========================================= */
+
+  @keyframes ammOpen {
+    from {
+      opacity: 0;
+
+      transform: translateY(-12px);
+    }
+
+    to {
+      opacity: 1;
+
+      transform: translateY(0);
+    }
+  }
+
+  /* =========================================
+     SUBMENU ANIMATION
+  ========================================= */
+
+  @keyframes ammSubmenu {
+    from {
+      opacity: 0;
+
+      transform: translateY(-5px);
+    }
+
+    to {
+      opacity: 1;
+
+      transform: translateY(0);
+    }
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 359px) {
+  .amm button.amm-row {
+    grid-template-columns:
+      44px
+      1fr
+      18px;
+
+    gap: 9px;
+
+    min-height: 52px;
+
+    font-size: 20px;
+  }
+
+  .amm button.amm-row img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .amm .amm-link {
+    min-height: 52px;
+
+    font-size: 20px;
+  }
+
+  .amm .amm-items > * {
+    font-size: 12px;
+
+    letter-spacing: 1px;
+  }
+
+  .amm-items {
+    padding-left: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .amm,
+  .amm-items {
+    animation: none;
+  }
+}

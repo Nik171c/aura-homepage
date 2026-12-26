@@ -6,7 +6,30 @@
   display: none;
 }
 
+/* =========================================
+   MOBILE AND TABLET
+========================================= */
+
 @media (max-width: 768px) {
+  /* FIXED HEADER OFFSET */
+
+  .aura-product-page,
+  main.bedding-catalog {
+    padding-top: calc(96px + env(safe-area-inset-top));
+
+    box-sizing: border-box;
+  }
+
+  /* HIDE DESKTOP BREADCRUMBS */
+
+  .aura-product-page .aura-product-breadcrumbs,
+  .aura-product-page .product-breadcrumb,
+  .bedding-catalog .catalog-breadcrumb {
+    display: none;
+  }
+
+  /* MOBILE BREADCRUMBS */
+
   .mobile-breadcrumbs {
     position: relative;
 
@@ -51,11 +74,13 @@
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     flex-shrink: 0;
 
     width: 32px;
+
     height: 44px;
 
     margin-left: -9px;
@@ -69,7 +94,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* LINKS */
+  /* HOME AND CATALOG LINKS */
 
   .mobile-breadcrumbs-link {
     display: flex;
@@ -104,7 +129,7 @@
     color: #9e8b73;
   }
 
-  /* CURRENT PAGE */
+  /* CURRENT PRODUCT NAME */
 
   .mobile-breadcrumbs-current {
     display: block;
@@ -121,71 +146,43 @@
 
     text-overflow: ellipsis;
   }
+
+  /* CATALOG BREADCRUMBS */
+
+  .bedding-catalog .mobile-breadcrumbs {
+    padding-inline: 0;
+  }
+
+  /* PRODUCT GALLERY */
+
+  .aura-product-page .aura-gallery-section {
+    padding-top: 12px;
+  }
+
+  /* CATALOG TITLE */
+
+  .bedding-catalog .catalog-heading {
+    margin-top: 20px;
+
+    padding-top: 0;
+  }
 }
 
-/* SMALL MOBILE */
+/* =========================================
+   SMALL MOBILE
+   INCLUDING 366px
+========================================= */
 
-@media (max-width: 359px) {
+@media (max-width: 380px) {
   .mobile-breadcrumbs {
     gap: 5px;
 
-    padding: 0 4%;
+    padding-inline: 4%;
 
     font-size: 12px;
   }
 
   .mobile-breadcrumbs-back {
     width: 28px;
-  }
-  /* =========================================
-   FIXED MOBILE HEADER OFFSET
-========================================= */
-
-  @media (max-width: 768px) {
-    :root {
-      --mobile-header-height: calc(96px + env(safe-area-inset-top));
-    }
-
-    /* PRODUCT PAGE */
-
-    .aura-product-page {
-      padding-top: var(--mobile-header-height);
-
-      box-sizing: border-box;
-    }
-
-    /* CATALOG PAGE */
-
-    main.bedding-catalog {
-      padding-top: var(--mobile-header-height);
-
-      box-sizing: border-box;
-    }
-
-    /* HIDE DESKTOP BREADCRUMBS */
-
-    .bedding-catalog .catalog-breadcrumb {
-      display: none;
-    }
-
-    /* CATALOG BREADCRUMBS */
-
-    .bedding-catalog .mobile-breadcrumbs {
-      padding-inline: 0;
-    }
-
-    /* PRODUCT GALLERY */
-
-    .aura-product-page .aura-gallery-section {
-      padding-top: 12px;
-    }
-
-    /* CATALOG TITLE */
-
-    .bedding-catalog .catalog-heading {
-      margin-top: 20px;
-
-      padding-top: 0;
-    }
   }
 }

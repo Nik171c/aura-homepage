@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 
 import { Menu, Search, ChevronDown, X } from "lucide-react";
 
-import MenuOverlay from "../../components/layout/menu-overlay";
+import MobileMenu from "./mobile-menu";
 
 import "./mobile-header.css";
 
@@ -60,8 +60,9 @@ export default function MobileHeader() {
         <button
           type="button"
           className="am-header-button"
-          aria-label="Menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
+          aria-controls={menuOpen ? "aura-mobile-menu" : undefined}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? (
@@ -131,9 +132,9 @@ export default function MobileHeader() {
         </button>
       </header>
 
-      {/* NAVIGATION MENU */}
+      {/* MOBILE NAVIGATION MENU */}
 
-      <MenuOverlay isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+      {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} />}
 
       {/* SEARCH / LANGUAGE / BAG */}
 

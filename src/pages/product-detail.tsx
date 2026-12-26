@@ -753,7 +753,7 @@ export default function ProductDetail() {
     <div className="aura-product-page">
       {/* MOBILE NAVIGATION */}
 
-      <MobileBreadcrumbs page="product" />
+      <MobileBreadcrumbs page="product" productName={product.name} />
       {/* FULL-SCREEN AURA CAROUSEL */}
       {/* =========================================
     PRODUCT BREADCRUMBS
